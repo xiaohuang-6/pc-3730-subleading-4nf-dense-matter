@@ -1,0 +1,1703 @@
+{
+  "bayesian_gp_truncation_model": {
+    "Lambda_b_450MeV": [
+      {
+        "E_ref_PNM_MeV": 4.141059695365509,
+        "Q_kF": 0.3682343414714066,
+        "Q_rms": 0.30675555555555556,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.000995181207814494,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.002148869077936503,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.004632102797551761,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": false,
+        "kF_PNM_MeV": 165.70545366213298,
+        "n_fm3": 0.02,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.030156065767132086,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.011817709194140968,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.011104499019128312
+      },
+      {
+        "E_ref_PNM_MeV": 6.498019170849884,
+        "Q_kF": 0.4639461981140019,
+        "Q_rms": 0.3593711797663552,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.011792008291066915,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.02330498385325504,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.05044962626512716,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": false,
+        "kF_PNM_MeV": 208.77578915130084,
+        "n_fm3": 0.04,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.1576711883356272,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.041737357546024895,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.07315094838043101
+      },
+      {
+        "E_ref_PNM_MeV": 10.196485018554098,
+        "Q_kF": 0.5845355810225281,
+        "Q_rms": 0.45277931411318556,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.12829276291959998,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.23189729796813496,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.5014405922571736,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 263.04101146013767,
+        "n_fm3": 0.08,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.8576050503199156,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.2176217483242598,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.5013006663766063
+      },
+      {
+        "E_ref_PNM_MeV": 13.27118807384407,
+        "Q_kF": 0.669126204875675,
+        "Q_rms": 0.5183029295988922,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.4990032536063033,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.8372448237506365,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 1.813575398919779,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 301.10679219405375,
+        "n_fm3": 0.12,
+        "sigma_trunc_N3LO_Q_kF_MeV": 2.395378911356458,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.5804461091457038,
+        "sigma_trunc_N4LO_Q_kF_MeV": 1.6028108001951724
+      },
+      {
+        "E_ref_PNM_MeV": 16.0,
+        "Q_kF": 0.7364686829428132,
+        "Q_rms": 0.5704661888081652,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 1.2976287454093316,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 2.025284498693657,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 4.383994259770875,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 331.41090732426596,
+        "n_fm3": 0.16,
+        "sigma_trunc_N3LO_Q_kF_MeV": 5.12438567556731,
+        "sigma_trunc_N3LO_Q_rms_MeV": 1.1769460488761638,
+        "sigma_trunc_N4LO_Q_kF_MeV": 3.773949569376075
+      },
+      {
+        "E_ref_PNM_MeV": 18.49743420037439,
+        "Q_kF": 0.7933368393270448,
+        "Q_rms": 0.6145160733292947,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 2.70602833287556,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 3.916853108353469,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 8.487594774275221,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 357.00157769717015,
+        "n_fm3": 0.2,
+        "sigma_trunc_N3LO_Q_kF_MeV": 9.548543493404148,
+        "sigma_trunc_N3LO_Q_rms_MeV": 2.0547235641158776,
+        "sigma_trunc_N4LO_Q_kF_MeV": 7.575211315234066
+      },
+      {
+        "E_ref_PNM_MeV": 20.824726245870135,
+        "Q_kF": 0.8430461905591323,
+        "Q_rms": 0.6530207712238248,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 4.892715190833755,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 6.652237459508395,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 14.415779755805831,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 379.37078575160956,
+        "n_fm3": 0.24,
+        "sigma_trunc_N3LO_Q_kF_MeV": 16.488536585732888,
+        "sigma_trunc_N3LO_Q_rms_MeV": 3.265302226241455,
+        "sigma_trunc_N4LO_Q_kF_MeV": 13.900597956496991
+      },
+      {
+        "E_ref_PNM_MeV": 23.019437883878837,
+        "Q_kF": 0.8874971495009709,
+        "Q_rms": 0.6874523359647629,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 8.061280182150295,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 10.300040884293079,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 22.289314640763408,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": false,
+        "kF_PNM_MeV": 399.3737172754369,
+        "n_fm3": 0.28,
+        "sigma_trunc_N3LO_Q_kF_MeV": 27.504555652233034,
+        "sigma_trunc_N3LO_Q_rms_MeV": 4.866691179421209,
+        "sigma_trunc_N4LO_Q_kF_MeV": 24.410214739647632
+      },
+      {
+        "E_ref_PNM_MeV": 25.106691132696024,
+        "Q_kF": 0.9278923962280038,
+        "Q_rms": 0.7187423595327104,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 12.399122409991046,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 14.770296581605312,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 31.9842863895543,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": false,
+        "kF_PNM_MeV": 417.5515783026017,
+        "n_fm3": 0.32,
+        "sigma_trunc_N3LO_Q_kF_MeV": 46.31755564969887,
+        "sigma_trunc_N3LO_Q_rms_MeV": 6.926249473780861,
+        "sigma_trunc_N4LO_Q_kF_MeV": 42.977707699223004
+      }
+    ],
+    "Lambda_b_500MeV": [
+      {
+        "E_ref_PNM_MeV": 4.141059695365509,
+        "Q_kF": 0.331410907324266,
+        "Q_rms": 0.27608,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.000995181207814494,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.002148869077936503,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.004632102797551761,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": false,
+        "kF_PNM_MeV": 165.70545366213298,
+        "n_fm3": 0.02,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.01754727897886778,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.0069103808614828476,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.005815359647458591
+      },
+      {
+        "E_ref_PNM_MeV": 6.498019170849884,
+        "Q_kF": 0.4175515783026017,
+        "Q_rms": 0.3234340617897197,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.011792008291066915,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.02330498385325504,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.05044962626512716,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 208.77578915130084,
+        "n_fm3": 0.04,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.09076814605422653,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.02430544313909802,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.03790038264454336
+      },
+      {
+        "E_ref_PNM_MeV": 10.196485018554098,
+        "Q_kF": 0.5260820229202753,
+        "Q_rms": 0.407501382701867,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.12829276291959998,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.23189729796813496,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.5014405922571736,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 263.04101146013767,
+        "n_fm3": 0.08,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.48314474833853527,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.125466514483912,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.25417376656924395
+      },
+      {
+        "E_ref_PNM_MeV": 13.27118807384407,
+        "Q_kF": 0.6022135843881075,
+        "Q_rms": 0.46647263663900307,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.4990032536063033,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.8372448237506365,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 1.813575398919779,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 301.10679219405375,
+        "n_fm3": 0.12,
+        "sigma_trunc_N3LO_Q_kF_MeV": 1.3166712854386067,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.33137927089475255,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.7929173342648803
+      },
+      {
+        "E_ref_PNM_MeV": 16.0,
+        "Q_kF": 0.662821814648532,
+        "Q_rms": 0.5134195699273487,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 1.2976287454093316,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 2.025284498693657,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 4.383994259770875,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 331.41090732426596,
+        "n_fm3": 0.16,
+        "sigma_trunc_N3LO_Q_kF_MeV": 2.7337031826560763,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.6651584059361364,
+        "sigma_trunc_N4LO_Q_kF_MeV": 1.8119581042385677
+      },
+      {
+        "E_ref_PNM_MeV": 18.49743420037439,
+        "Q_kF": 0.7140031553943403,
+        "Q_rms": 0.5530644659963653,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 2.70602833287556,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 3.916853108353469,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 8.487594774275221,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 357.00157769717015,
+        "n_fm3": 0.2,
+        "sigma_trunc_N3LO_Q_kF_MeV": 4.902591603159478,
+        "sigma_trunc_N3LO_Q_rms_MeV": 1.1488758178348941,
+        "sigma_trunc_N4LO_Q_kF_MeV": 3.500465874265665
+      },
+      {
+        "E_ref_PNM_MeV": 20.824726245870135,
+        "Q_kF": 0.7587415715032191,
+        "Q_rms": 0.5877186941014423,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 4.892715190833755,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 6.652237459508395,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 14.415779755805831,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 379.37078575160956,
+        "n_fm3": 0.24,
+        "sigma_trunc_N3LO_Q_kF_MeV": 8.03908161690962,
+        "sigma_trunc_N3LO_Q_rms_MeV": 1.8048587741086914,
+        "sigma_trunc_N4LO_Q_kF_MeV": 6.099585419456644
+      },
+      {
+        "E_ref_PNM_MeV": 23.019437883878837,
+        "Q_kF": 0.7987474345508738,
+        "Q_rms": 0.6187071023682865,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 8.061280182150295,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 10.300040884293079,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 22.289314640763408,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 399.3737172754369,
+        "n_fm3": 0.28,
+        "sigma_trunc_N3LO_Q_kF_MeV": 12.439023530247184,
+        "sigma_trunc_N3LO_Q_rms_MeV": 2.656481083474046,
+        "sigma_trunc_N4LO_Q_kF_MeV": 9.93563813310289
+      },
+      {
+        "E_ref_PNM_MeV": 25.106691132696024,
+        "Q_kF": 0.8351031566052034,
+        "Q_rms": 0.6468681235794393,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 12.399122409991046,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 14.770296581605312,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 31.9842863895543,
+        "exceeds_N4LO_trunc_Set1_N2LO": false,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 417.5515783026017,
+        "n_fm3": 0.32,
+        "sigma_trunc_N3LO_Q_kF_MeV": 18.537607992268782,
+        "sigma_trunc_N3LO_Q_rms_MeV": 3.728810899243294,
+        "sigma_trunc_N4LO_Q_kF_MeV": 15.480814950253507
+      }
+    ],
+    "Lambda_b_600MeV": [
+      {
+        "E_ref_PNM_MeV": 4.141059695365509,
+        "Q_kF": 0.276175756103555,
+        "Q_rms": 0.23006666666666664,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.000995181207814494,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.002148869077936503,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.004632102797551761,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 165.70545366213298,
+        "n_fm3": 0.02,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.006922571369063029,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.0027427682043468706,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.0019118463820318038
+      },
+      {
+        "E_ref_PNM_MeV": 6.498019170849884,
+        "Q_kF": 0.3479596485855014,
+        "Q_rms": 0.26952838482476643,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.011792008291066915,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.02330498385325504,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.05044962626512716,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 208.77578915130084,
+        "n_fm3": 0.04,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.03535490900878373,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.009597997930944189,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.012302081714468763
+      },
+      {
+        "E_ref_PNM_MeV": 10.196485018554098,
+        "Q_kF": 0.4384016857668961,
+        "Q_rms": 0.33958448558488913,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.12829276291959998,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.23189729796813496,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.5014405922571736,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 263.04101146013767,
+        "n_fm3": 0.08,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.18372090383518322,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.048954881154467215,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.08054355395196214
+      },
+      {
+        "E_ref_PNM_MeV": 13.27118807384407,
+        "Q_kF": 0.5018446536567562,
+        "Q_rms": 0.3887271971991692,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.4990032536063033,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.8372448237506365,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 1.813575398919779,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 301.10679219405375,
+        "n_fm3": 0.12,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.4883839787367458,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.12785226660769392,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.24509288866065085
+      },
+      {
+        "E_ref_PNM_MeV": 16.0,
+        "Q_kF": 0.55235151220711,
+        "Q_rms": 0.4278496416061239,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 1.2976287454093316,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 2.025284498693657,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 4.383994259770875,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 331.41090732426596,
+        "n_fm3": 0.16,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.9868113227184789,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.2537929300570951,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.5450667263666502
+      },
+      {
+        "E_ref_PNM_MeV": 18.49743420037439,
+        "Q_kF": 0.5950026294952836,
+        "Q_rms": 0.460887054996971,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 2.70602833287556,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 3.916853108353469,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 8.487594774275221,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 357.00157769717015,
+        "n_fm3": 0.2,
+        "sigma_trunc_N3LO_Q_kF_MeV": 1.7163233569923413,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.4334468405628325,
+        "sigma_trunc_N4LO_Q_kF_MeV": 1.0212169104746154
+      },
+      {
+        "E_ref_PNM_MeV": 20.824726245870135,
+        "Q_kF": 0.6322846429193493,
+        "Q_rms": 0.4897655784178686,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 4.892715190833755,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 6.652237459508395,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 14.415779755805831,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 379.37078575160956,
+        "n_fm3": 0.24,
+        "sigma_trunc_N3LO_Q_kF_MeV": 2.7163682037757004,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.6730955987998268,
+        "sigma_trunc_N4LO_Q_kF_MeV": 1.7175178997617928
+      },
+      {
+        "E_ref_PNM_MeV": 23.019437883878837,
+        "Q_kF": 0.6656228621257282,
+        "Q_rms": 0.5155892519735721,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 8.061280182150295,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 10.300040884293079,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 22.289314640763408,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 399.3737172754369,
+        "n_fm3": 0.28,
+        "sigma_trunc_N3LO_Q_kF_MeV": 4.030224518661386,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.9788504566202555,
+        "sigma_trunc_N4LO_Q_kF_MeV": 2.6826095791206774
+      },
+      {
+        "E_ref_PNM_MeV": 25.106691132696024,
+        "Q_kF": 0.6959192971710028,
+        "Q_rms": 0.5390567696495329,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 12.399122409991046,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 14.770296581605312,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 31.9842863895543,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 417.5515783026017,
+        "n_fm3": 0.32,
+        "sigma_trunc_N3LO_Q_kF_MeV": 5.706723816242101,
+        "sigma_trunc_N3LO_Q_rms_MeV": 1.3567847752702535,
+        "sigma_trunc_N4LO_Q_kF_MeV": 3.9714192273482256
+      }
+    ],
+    "Lambda_b_700MeV": [
+      {
+        "E_ref_PNM_MeV": 4.141059695365509,
+        "Q_kF": 0.23672207666018996,
+        "Q_rms": 0.1972,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.000995181207814494,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.002148869077936503,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.004632102797551761,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 165.70545366213298,
+        "n_fm3": 0.02,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.003168311648130951,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.0012596764441044417,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.0007500093128522278
+      },
+      {
+        "E_ref_PNM_MeV": 6.498019170849884,
+        "Q_kF": 0.2982511273590012,
+        "Q_rms": 0.2310243298497998,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.011792008291066915,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.02330498385325504,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.05044962626512716,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 208.77578915130084,
+        "n_fm3": 0.04,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.0160664986532285,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.004395213399721772,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.004791851336037276
+      },
+      {
+        "E_ref_PNM_MeV": 10.196485018554098,
+        "Q_kF": 0.3757728735144824,
+        "Q_rms": 0.2910724162156193,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.12829276291959998,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.23189729796813496,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 0.5014405922571736,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 263.04101146013767,
+        "n_fm3": 0.08,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.08243903981068497,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.0222679122855138,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.030978354879435902
+      },
+      {
+        "E_ref_PNM_MeV": 13.27118807384407,
+        "Q_kF": 0.43015256027721965,
+        "Q_rms": 0.33319474045643077,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 0.4990032536063033,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 0.8372448237506365,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 1.813575398919779,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 301.10679219405375,
+        "n_fm3": 0.12,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.21649699869338207,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.057803506754921644,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.09312673828029218
+      },
+      {
+        "E_ref_PNM_MeV": 16.0,
+        "Q_kF": 0.4734441533203799,
+        "Q_rms": 0.3667282642338205,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 1.2976287454093316,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 2.025284498693657,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 4.383994259770875,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 331.41090732426596,
+        "n_fm3": 0.16,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.43209049368965147,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.11407901344931344,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.204570717942682
+      },
+      {
+        "E_ref_PNM_MeV": 18.49743420037439,
+        "Q_kF": 0.5100022538531002,
+        "Q_rms": 0.39504604714026087,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 2.70602833287556,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 3.916853108353469,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 8.487594774275221,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 357.00157769717015,
+        "n_fm3": 0.2,
+        "sigma_trunc_N3LO_Q_kF_MeV": 0.7419696296061787,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.1937290117838195,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.378406183389701
+      },
+      {
+        "E_ref_PNM_MeV": 20.824726245870135,
+        "Q_kF": 0.5419582653594422,
+        "Q_rms": 0.41979906721531596,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 4.892715190833755,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 6.652237459508395,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 14.415779755805831,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 379.37078575160956,
+        "n_fm3": 0.24,
+        "sigma_trunc_N3LO_Q_kF_MeV": 1.158563084469782,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.2991465459671711,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.6278928395687281
+      },
+      {
+        "E_ref_PNM_MeV": 23.019437883878837,
+        "Q_kF": 0.5705338818220527,
+        "Q_rms": 0.4419336445487761,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 8.061280182150295,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 10.300040884293079,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 22.289314640763408,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 399.3737172754369,
+        "n_fm3": 0.28,
+        "sigma_trunc_N3LO_Q_kF_MeV": 1.6943916748069343,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.4325780567000686,
+        "sigma_trunc_N4LO_Q_kF_MeV": 0.9667078595545694
+      },
+      {
+        "E_ref_PNM_MeV": 25.106691132696024,
+        "Q_kF": 0.5965022547180024,
+        "Q_rms": 0.4620486596995996,
+        "dE_Kaiser12_Delta_unreg_PNM_MeV": 12.399122409991046,
+        "dE_N5LO_Set1_N2LO_j500_PNM_MeV": 14.770296581605312,
+        "dE_N5LO_Set1_N3LO_j500_PNM_MeV": 31.9842863895543,
+        "exceeds_N4LO_trunc_Set1_N2LO": true,
+        "exceeds_N4LO_trunc_Set1_N3LO": true,
+        "kF_PNM_MeV": 417.5515783026017,
+        "n_fm3": 0.32,
+        "sigma_trunc_N3LO_Q_kF_MeV": 2.362351966584362,
+        "sigma_trunc_N3LO_Q_rms_MeV": 0.5961775848443919,
+        "sigma_trunc_N4LO_Q_kF_MeV": 1.4091482745050794
+      }
+    ]
+  },
+  "k2_newtonian_limit_err": 0.00043741027520071953,
+  "n1_polytrope_k2_rel_err": 0.015419428300796525,
+  "n5lo_at_n0_by_lec_and_regulator": {
+    "Kaiser12_Delta": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -11.010496825882113,
+          "Delta_Sv_MeV": -1.2233885362091237,
+          "PNM": [
+            0.8618611863729644,
+            0.0014696460380994325
+          ],
+          "SNM": [
+            2.085249722582088,
+            0.0031742596253294363
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -10.921535387915272,
+          "Delta_Sv_MeV": -1.2135039319905858,
+          "PNM": [
+            0.9982834154054268,
+            0.0016898447079804917
+          ],
+          "SNM": [
+            2.2117873473960126,
+            0.0034297877500645488
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -10.972129583591725,
+          "Delta_Sv_MeV": -1.2191255092879694,
+          "PNM": [
+            1.1653899923683897,
+            0.001970332799061013
+          ],
+          "SNM": [
+            2.384515501656359,
+            0.0037942791882857063
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -10.819117374800859,
+          "Delta_Sv_MeV": -1.202124152755651,
+          "PNM": [
+            1.0894069652599703,
+            0.0018429183584934433
+          ],
+          "SNM": [
+            2.2915311180156213,
+            0.0035907038792217056
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -10.72646967378737,
+          "Delta_Sv_MeV": -1.1918299637541523,
+          "PNM": [
+            1.2234674514786015,
+            0.0020824114011994475
+          ],
+          "SNM": [
+            2.4152974152327538,
+            0.0038644808493950513
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -10.686919462125296,
+          "Delta_Sv_MeV": -1.1874354957916995,
+          "PNM": [
+            1.1522461394813774,
+            0.0019427507899937883
+          ],
+          "SNM": [
+            2.339681635273077,
+            0.0037004886284025466
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -5.784818260578363,
+          "Delta_Sv_MeV": -0.642757584508707,
+          "PNM": [
+            0.7311542396398525,
+            0.0017109002778018384
+          ],
+          "SNM": [
+            1.3739118241485595,
+            0.0026317204685410165
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -6.863824795104847,
+          "Delta_Sv_MeV": -0.7626471994560942,
+          "PNM": [
+            0.8471654927748333,
+            0.0018611587919071656
+          ],
+          "SNM": [
+            1.6098126922309275,
+            0.0027574656355798927
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -10.404993073457083,
+          "Delta_Sv_MeV": -1.1561103414952314,
+          "PNM": [
+            1.3002198838439283,
+            0.0022206518897776566
+          ],
+          "SNM": [
+            2.4563302253391597,
+            0.003946292332564582
+          ]
+        }
+      },
+      "lecs": {
+        "c1": 0.0,
+        "c3": -2.883959044368601,
+        "c4": 1.4419795221843006,
+        "cD": 0.0
+      },
+      "source": "arXiv:1209.4556 Eq. (5) Delta saturation (gA=1.30, Delta=293 MeV)"
+    },
+    "RKE18_Set1_N2LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -17.73366181436083,
+          "Delta_Sv_MeV": -1.9704068682623144,
+          "PNM": [
+            1.608221962622815,
+            0.002392780568612409
+          ],
+          "SNM": [
+            3.5786288308851293,
+            0.005301178725420974
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -17.364204218738323,
+          "Delta_Sv_MeV": -1.929356024304258,
+          "PNM": [
+            1.8577929623183143,
+            0.002746330670089888
+          ],
+          "SNM": [
+            3.7871489866225723,
+            0.005725044022276359
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -17.227038471713012,
+          "Delta_Sv_MeV": -1.9141153857458901,
+          "PNM": [
+            2.1607996262259386,
+            0.003196481444793887
+          ],
+          "SNM": [
+            4.074915011971829,
+            0.006329581820431293
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -17.058676014983103,
+          "Delta_Sv_MeV": -1.8954084461092338,
+          "PNM": [
+            2.023019245792543,
+            0.0029914461119908277
+          ],
+          "SNM": [
+            3.9184276919017766,
+            0.005991431916590474
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -16.7030781851523,
+          "Delta_Sv_MeV": -1.8558975761280334,
+          "PNM": [
+            2.267318150452336,
+            0.0033741115278721878
+          ],
+          "SNM": [
+            4.123215726580369,
+            0.006446295949206479
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -16.771150348001836,
+          "Delta_Sv_MeV": -1.8634611497779816,
+          "PNM": [
+            2.1349824787089067,
+            0.0031513852738407682
+          ],
+          "SNM": [
+            3.9984436284868883,
+            0.006174223139250718
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -9.74076996250919,
+          "Delta_Sv_MeV": -1.0823077736121323,
+          "PNM": [
+            1.5281306774095071,
+            0.002866801237385283
+          ],
+          "SNM": [
+            2.6104384510216394,
+            0.004545929593819505
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -11.138951152570218,
+          "Delta_Sv_MeV": -1.2376612391744688,
+          "PNM": [
+            1.7199021906651524,
+            0.0030887491550399084
+          ],
+          "SNM": [
+            2.957563429839621,
+            0.004747110261019154
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -16.05228514438804,
+          "Delta_Sv_MeV": -1.783587238265338,
+          "PNM": [
+            2.4029443747421197,
+            0.003593862024060841
+          ],
+          "SNM": [
+            4.186531613007458,
+            0.006582539302568276
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -0.74,
+        "c3": -3.61,
+        "c4": 2.44,
+        "cD": 0.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 1, Roy-Steiner N2LO)"
+    },
+    "RKE18_Set1_N3LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -17.671741196881786,
+          "Delta_Sv_MeV": -1.9635267996535317,
+          "PNM": [
+            3.4813320374597625,
+            0.005443513580834504
+          ],
+          "SNM": [
+            5.444858837113294,
+            0.011972031680832476
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -15.690886498272867,
+          "Delta_Sv_MeV": -1.7434318331414298,
+          "PNM": [
+            4.020802824699258,
+            0.006238132615373995
+          ],
+          "SNM": [
+            5.764234657840688,
+            0.012914034144278174
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -13.729921314487594,
+          "Delta_Sv_MeV": -1.5255468127208438,
+          "PNM": [
+            4.678204141199164,
+            0.007250141656057674
+          ],
+          "SNM": [
+            6.203750953920008,
+            0.014256804614454997
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -14.281169994462868,
+          "Delta_Sv_MeV": -1.5867966660514297,
+          "PNM": [
+            4.378906157252296,
+            0.00678717987696886
+          ],
+          "SNM": [
+            5.965702823303726,
+            0.013504960077050087
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -12.33548602799761,
+          "Delta_Sv_MeV": -1.370609558666401,
+          "PNM": [
+            4.90857500294538,
+            0.007644193747399452
+          ],
+          "SNM": [
+            6.279184561611781,
+            0.014513755912628077
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -13.181792399058597,
+          "Delta_Sv_MeV": -1.4646435998953997,
+          "PNM": [
+            4.621324192738688,
+            0.007145499042835599
+          ],
+          "SNM": [
+            6.085967792634087,
+            0.013911327047893985
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -4.102401413371989,
+          "Delta_Sv_MeV": -0.4558223792635543,
+          "PNM": [
+            3.304020831862627,
+            0.0065484434459778616
+          ],
+          "SNM": [
+            3.7598432111261815,
+            0.01032618716896944
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -5.156514938892715,
+          "Delta_Sv_MeV": -0.5729461043214128,
+          "PNM": [
+            3.717772126872773,
+            0.007022274779723226
+          ],
+          "SNM": [
+            4.290718231194186,
+            0.010740385326730639
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -10.556251242976298,
+          "Delta_Sv_MeV": -1.1729168047751442,
+          "PNM": [
+            5.2013642782274365,
+            0.008131088713252962
+          ],
+          "SNM": [
+            6.374281083002581,
+            0.014813147798241331
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -1.07,
+        "c3": -5.32,
+        "c4": 3.56,
+        "cD": -3.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 1, N3LO) + arXiv:2004.07232 cD=-3.00 (Lambda=500 MeV)"
+    },
+    "RKE18_Set1_N4LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -14.30629709182284,
+          "Delta_Sv_MeV": -1.5895885657580933,
+          "PNM": [
+            3.7668744797804794,
+            0.005876687680669551
+          ],
+          "SNM": [
+            5.356463045538573,
+            0.013215680761220993
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -11.850830059810756,
+          "Delta_Sv_MeV": -1.3167588955345284,
+          "PNM": [
+            4.350789802542865,
+            0.006735590793308172
+          ],
+          "SNM": [
+            5.667548698077393,
+            0.014264183498825822
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -9.31492411201604,
+          "Delta_Sv_MeV": -1.0349915680017823,
+          "PNM": [
+            5.06231140830383,
+            0.007829461073174004
+          ],
+          "SNM": [
+            6.097302976305612,
+            0.015756667557790007
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -10.147331972529361,
+          "Delta_Sv_MeV": -1.1274813302810403,
+          "PNM": [
+            4.738391771770093,
+            0.007329238404715796
+          ],
+          "SNM": [
+            5.865873102051133,
+            0.014920885204445252
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -7.738714489691321,
+          "Delta_Sv_MeV": -0.8598571655212579,
+          "PNM": [
+            5.311660156097283,
+            0.008255935407002937
+          ],
+          "SNM": [
+            6.171517321618541,
+            0.01604321600545512
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -8.83431271950056,
+          "Delta_Sv_MeV": -0.9815903021667287,
+          "PNM": [
+            5.000847036515821,
+            0.007716656482670481
+          ],
+          "SNM": [
+            5.98243733868255,
+            0.015373860007180338
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -1.4793238260521422,
+          "Delta_Sv_MeV": -0.16436931400579358,
+          "PNM": [
+            3.5703722650039236,
+            0.007062701677560922
+          ],
+          "SNM": [
+            3.734741579009717,
+            0.011326879508877324
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -1.9979924364602013,
+          "Delta_Sv_MeV": -0.22199915960668903,
+          "PNM": [
+            4.018895594603365,
+            0.007577958886947003
+          ],
+          "SNM": [
+            4.240894754210054,
+            0.011818904062373257
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -5.723839363639172,
+          "Delta_Sv_MeV": -0.6359821515154636,
+          "PNM": [
+            5.628717949768509,
+            0.008782901524342392
+          ],
+          "SNM": [
+            6.264700101283973,
+            0.016377876621455168
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -1.1,
+        "c3": -5.54,
+        "c4": 4.17,
+        "cD": -3.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 1, N4LO) + illustrative cD=-3.00"
+    },
+    "RKE18_Set2_N2LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -25.82919745276525,
+          "Delta_Sv_MeV": -2.8699108280850276,
+          "PNM": [
+            2.6402716094138214,
+            0.003993944886662332
+          ],
+          "SNM": [
+            5.510182437498849,
+            0.009005842800634142
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -25.016365192282517,
+          "Delta_Sv_MeV": -2.7795961324758354,
+          "PNM": [
+            3.0512870445169487,
+            0.004586478318889731
+          ],
+          "SNM": [
+            5.830883176992784,
+            0.00973291310435803
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -24.51033038305498,
+          "Delta_Sv_MeV": -2.7233700425616645,
+          "PNM": [
+            3.550981344665402,
+            0.0053409917633629855
+          ],
+          "SNM": [
+            6.274351387227067,
+            0.010768105760802013
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -24.395160023116212,
+          "Delta_Sv_MeV": -2.710573335901801,
+          "PNM": [
+            3.323754179700385,
+            0.0049975837011946795
+          ],
+          "SNM": [
+            6.034327515602186,
+            0.010189128301611965
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -23.609228615630556,
+          "Delta_Sv_MeV": -2.623247623958951,
+          "PNM": [
+            3.7263838123241926,
+            0.005639798626813384
+          ],
+          "SNM": [
+            6.349631436283143,
+            0.010968503190494137
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -23.83324572373511,
+          "Delta_Sv_MeV": -2.6481384137483457,
+          "PNM": [
+            3.508887052349919,
+            0.005265800072486439
+          ],
+          "SNM": [
+            6.157025466098265,
+            0.010502947591056414
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -13.632187372434274,
+          "Delta_Sv_MeV": -1.5146874858260304,
+          "PNM": [
+            2.4685336957830026,
+            0.004747806029537807
+          ],
+          "SNM": [
+            3.983221181609033,
+            0.007612909978025136
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -15.582029998690437,
+          "Delta_Sv_MeV": -1.7313366665211598,
+          "PNM": [
+            2.789725484914647,
+            0.005128769978980946
+          ],
+          "SNM": [
+            4.521062151435807,
+            0.007981322611441528
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -22.478705956176984,
+          "Delta_Sv_MeV": -2.497633995130776,
+          "PNM": [
+            3.950955268901764,
+            0.006009140697262661
+          ],
+          "SNM": [
+            6.44858926403254,
+            0.011202836943423064
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -0.81,
+        "c3": -4.69,
+        "c4": 3.4,
+        "cD": 0.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 2, N2LO)"
+    },
+    "RKE18_Set2_N3LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -8.018255990548074,
+          "Delta_Sv_MeV": -0.8909173322831192,
+          "PNM": [
+            2.6403946555254305,
+            0.004246823577790729
+          ],
+          "SNM": [
+            3.5313119878085497,
+            0.009492048041668182
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -6.188791131498183,
+          "Delta_Sv_MeV": -0.6876434590553537,
+          "PNM": [
+            3.0506223627900977,
+            0.004866674471363652
+          ],
+          "SNM": [
+            3.7382658218454514,
+            0.010242448387762337
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -4.248329934527106,
+          "Delta_Sv_MeV": -0.47203665939190076,
+          "PNM": [
+            3.5512868591452302,
+            0.005656228115727934
+          ],
+          "SNM": [
+            4.023323518537131,
+            0.011310280831526187
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -4.921258036224408,
+          "Delta_Sv_MeV": -0.5468064484693786,
+          "PNM": [
+            3.323350905242947,
+            0.005294808127044839
+          ],
+          "SNM": [
+            3.8701573537123255,
+            0.01071225972406381
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -3.121018757171303,
+          "Delta_Sv_MeV": -0.34677986190792254,
+          "PNM": [
+            3.7265917296566977,
+            0.005963402671988517
+          ],
+          "SNM": [
+            4.07337159156462,
+            0.011514655492893891
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -3.9493298961233143,
+          "Delta_Sv_MeV": -0.4388144329025905,
+          "PNM": [
+            3.508361576823129,
+            0.005574216029059396
+          ],
+          "SNM": [
+            3.9471760097257196,
+            0.011036304526244937
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": 0.7737841816739524,
+          "Delta_Sv_MeV": 0.0859760201859947,
+          "PNM": [
+            2.4707215793352875,
+            0.00508416146188246
+          ],
+          "SNM": [
+            2.3847455591492928,
+            0.00809989034715104
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": 0.5540913300128967,
+          "Delta_Sv_MeV": 0.0615657033347663,
+          "PNM": [
+            2.7899491849346183,
+            0.0054555879250446394
+          ],
+          "SNM": [
+            2.728383481599852,
+            0.008446534577992897
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -1.669232573900481,
+          "Delta_Sv_MeV": -0.18547028598894233,
+          "PNM": [
+            3.950149658313454,
+            0.006342592515563516
+          ],
+          "SNM": [
+            4.135619944302396,
+            0.01175314099057346
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -0.81,
+        "c3": -4.69,
+        "c4": 3.4,
+        "cD": -3.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 2, N3LO) + arXiv:2004.07232 cD=-3.00"
+    },
+    "RKE18_Set2_N4LO": {
+      "by_regulator": {
+        "jacobi_400MeV_n2": {
+          "Delta_L_n3_approx_MeV": -9.233351191627175,
+          "Delta_Sv_MeV": -1.0259279101807972,
+          "PNM": [
+            2.6951956097794705,
+            0.004365206608409719
+          ],
+          "SNM": [
+            3.7211235199602677,
+            0.009715281544320647
+          ]
+        },
+        "jacobi_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": -7.431248217575383,
+          "Delta_Sv_MeV": -0.8256942463972647,
+          "PNM": [
+            3.1146111570078956,
+            0.005003609781596239
+          ],
+          "SNM": [
+            3.9403054034051603,
+            0.010484057107889017
+          ]
+        },
+        "jacobi_450MeV_n3": {
+          "Delta_L_n3_approx_MeV": -5.53628364602522,
+          "Delta_Sv_MeV": -0.6151426273361356,
+          "PNM": [
+            3.626735473194831,
+            0.005816828912953934
+          ],
+          "SNM": [
+            4.2418781005309665,
+            0.01157812581542775
+          ]
+        },
+        "jacobi_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -6.175587477926416,
+          "Delta_Sv_MeV": -0.6861763864362684,
+          "PNM": [
+            3.393608714574693,
+            0.005444737760499714
+          ],
+          "SNM": [
+            4.079785101010962,
+            0.010965538179232607
+          ]
+        },
+        "jacobi_500MeV_n3": {
+          "Delta_L_n3_approx_MeV": -4.400943933339908,
+          "Delta_Sv_MeV": -0.4889937703711009,
+          "PNM": [
+            3.806008045702254,
+            0.006133809328958352
+          ],
+          "SNM": [
+            4.295001816073355,
+            0.011787525528292929
+          ]
+        },
+        "jacobi_550MeV_n2": {
+          "Delta_L_n3_approx_MeV": -5.205171369455076,
+          "Delta_Sv_MeV": -0.5783523743838974,
+          "PNM": [
+            3.583113285405967,
+            0.005732613966613068
+          ],
+          "SNM": [
+            4.161465659789864,
+            0.011297363533513584
+          ]
+        },
+        "local_450MeV_n2": {
+          "Delta_L_n3_approx_MeV": 0.1571580128265606,
+          "Delta_Sv_MeV": 0.0174620014251734,
+          "PNM": [
+            2.501974516707823,
+            0.005208812208921111
+          ],
+          "SNM": [
+            2.4845125152826495,
+            0.00826180459192509
+          ]
+        },
+        "local_500MeV_n2": {
+          "Delta_L_n3_approx_MeV": -0.21445943213174168,
+          "Delta_Sv_MeV": -0.023828825792415742,
+          "PNM": [
+            2.8310310792961237,
+            0.005595894614814357
+          ],
+          "SNM": [
+            2.8548599050885395,
+            0.008617585867974618
+          ]
+        },
+        "unreg": {
+          "Delta_L_n3_approx_MeV": -2.9366076808953254,
+          "Delta_Sv_MeV": -0.3262897423217028,
+          "PNM": [
+            4.0351214404433415,
+            0.006524998771251589
+          ],
+          "SNM": [
+            4.361411182765044,
+            0.012031793632138086
+          ]
+        }
+      },
+      "lecs": {
+        "c1": -0.75,
+        "c3": -4.77,
+        "c4": 3.34,
+        "cD": -3.0
+      },
+      "source": "arXiv:1711.08821 Table I (Set 2, N4LO) + illustrative cD=-3.00"
+    }
+  },
+  "published_reference_values": {
+    "Drischler19_PRL122_042501_4N_HF_n0_MeV": {
+      "high": -0.15,
+      "low": -0.2,
+      "source": "arXiv:1710.08220v2 p. 4"
+    },
+    "Drischler20_PRL125_202702_sym_n0_MeV": {
+      "L": 59.8,
+      "L_unc": 4.1,
+      "Lambda_b_MeV": 600.0,
+      "Sv": 31.7,
+      "Sv_unc": 1.1,
+      "source": "arXiv:2004.07232v2"
+    },
+    "Kaiser12_EPJA48_135_Delta_4N_SNM_n0_MeV": {
+      "3ring": 7.42,
+      "PNM_total_2n0": 11.6,
+      "source": "arXiv:1209.4556v1",
+      "total": 2.35,
+      "total_2n0": 23.3
+    },
+    "KaiserMilkus15_arXiv1508_07323_SNM_red_4N": {
+      "PNM_at_04_MeV": -2.1,
+      "bound_below_2n0_MeV": -1.3,
+      "source": "arXiv:1508.07323v1"
+    },
+    "Kruger13_PRC88_025802_PNM_N3LO_4N_n0_MeV": {
+      "Va": -0.16,
+      "Ve": -0.25,
+      "Ve_plus_Vf_unreg": -0.011,
+      "Vf": 0.22,
+      "source": "arXiv:1304.2212v1",
+      "total": -0.18
+    },
+    "Tews13_N3LO_3N_PNM_n0_MeV_omitted_in_10142": {
+      "V2pi_1pi": -3.6,
+      "V2pi_cont_hi": 1.3,
+      "V2pi_cont_lo": -2.8,
+      "Vring": 3.3,
+      "source": "arXiv:1206.0025v3 p. 3"
+    },
+    "Tews13_PRL110_032504_PNM_N3LO_4N_n0_MeV": {
+      "source": "arXiv:1206.0025v3 p. 3",
+      "unc": 0.01,
+      "val": -0.174
+    }
+  },
+  "scaling_exponents_0p08_to_0p24": {
+    "Kaiser12_Delta|jacobi_450MeV_n2|PNM": 3.02369004236234,
+    "Kaiser12_Delta|jacobi_450MeV_n2|SNM": 3.253188938779609,
+    "Kaiser12_Delta|jacobi_500MeV_n2|PNM": 3.1145860551701716,
+    "Kaiser12_Delta|jacobi_500MeV_n2|SNM": 3.292312911459717,
+    "Kaiser12_Delta|local_500MeV_n2|PNM": 3.0446839808412367,
+    "Kaiser12_Delta|local_500MeV_n2|SNM": 3.0420655975091844,
+    "Kaiser12_Delta|unreg|PNM": 3.31642685609381,
+    "Kaiser12_Delta|unreg|SNM": 3.371431351023715,
+    "RKE18_Set1_N2LO|jacobi_450MeV_n2|PNM": 2.9673224531635225,
+    "RKE18_Set1_N2LO|jacobi_450MeV_n2|SNM": 3.1215364400743875,
+    "RKE18_Set1_N2LO|jacobi_500MeV_n2|PNM": 3.0574348817156087,
+    "RKE18_Set1_N2LO|jacobi_500MeV_n2|SNM": 3.1588600047143784,
+    "RKE18_Set1_N2LO|local_500MeV_n2|PNM": 3.0164298572070494,
+    "RKE18_Set1_N2LO|local_500MeV_n2|SNM": 2.9644161356981273,
+    "RKE18_Set1_N2LO|unreg|PNM": 3.2546920098834113,
+    "RKE18_Set1_N2LO|unreg|SNM": 3.235418978157209,
+    "RKE18_Set1_N3LO|jacobi_450MeV_n2|PNM": 2.968896676576088,
+    "RKE18_Set1_N3LO|jacobi_450MeV_n2|SNM": 3.132276820062076,
+    "RKE18_Set1_N3LO|jacobi_500MeV_n2|PNM": 3.059237221939862,
+    "RKE18_Set1_N3LO|jacobi_500MeV_n2|SNM": 3.170310442857454,
+    "RKE18_Set1_N3LO|local_500MeV_n2|PNM": 3.0175436494064796,
+    "RKE18_Set1_N3LO|local_500MeV_n2|SNM": 2.9630241649969067,
+    "RKE18_Set1_N3LO|unreg|PNM": 3.2548813737890994,
+    "RKE18_Set1_N3LO|unreg|SNM": 3.2471329338132935
+  },
+  "symmetry_energy_shifts_n0": {
+    "Kaiser12_Delta|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -12.847097955759494,
+      "Delta_Sv_n0_MeV": -1.2143362918527443,
+      "dE_PNM_n0_MeV": 1.0021533100820068,
+      "dE_SNM_n0_MeV": 2.216489601934751
+    },
+    "Kaiser12_Delta|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -12.779685549531346,
+      "Delta_Sv_n0_MeV": -1.1959967544972157,
+      "dE_PNM_n0_MeV": 1.0920023769905953,
+      "dE_SNM_n0_MeV": 2.287999131487811
+    },
+    "Kaiser12_Delta|local_500MeV_n2": {
+      "Delta_L_n0_MeV": -6.898016270846469,
+      "Delta_Sv_n0_MeV": -0.7614334012897445,
+      "dE_PNM_n0_MeV": 0.8459863738971968,
+      "dE_SNM_n0_MeV": 1.6074197751869412
+    },
+    "Kaiser12_Delta|unreg": {
+      "Delta_L_n0_MeV": -12.149963489566394,
+      "Delta_Sv_n0_MeV": -1.1599787107257122,
+      "dE_PNM_n0_MeV": 1.2976287454093316,
+      "dE_SNM_n0_MeV": 2.457607456135044
+    },
+    "RKE18_Set1_N2LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -19.46939062571731,
+      "Delta_Sv_n0_MeV": -1.9304082687231037,
+      "dE_PNM_n0_MeV": 1.8620774059074767,
+      "dE_SNM_n0_MeV": 3.7924856746305804
+    },
+    "RKE18_Set1_N2LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -19.098958106065826,
+      "Delta_Sv_n0_MeV": -1.8880297810097257,
+      "dE_PNM_n0_MeV": 2.025284498693657,
+      "dE_SNM_n0_MeV": 3.913314279703383
+    },
+    "RKE18_Set1_N2LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": -10.766881204102322,
+      "Delta_Sv_n0_MeV": -1.234412721508729,
+      "dE_PNM_n0_MeV": 1.717922327656142,
+      "dE_SNM_n0_MeV": 2.952335049164871
+    },
+    "RKE18_Set1_N2LO|unreg": {
+      "Delta_L_n0_MeV": -17.530624395546795,
+      "Delta_Sv_n0_MeV": -1.7915792822336827,
+      "dE_PNM_n0_MeV": 2.3967896919796146,
+      "dE_SNM_n0_MeV": 4.188368974213297
+    },
+    "RKE18_Set1_N3LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -19.31096374760522,
+      "Delta_Sv_n0_MeV": -1.7420361077649975,
+      "dE_PNM_n0_MeV": 4.030884946983375,
+      "dE_SNM_n0_MeV": 5.772921054748372
+    },
+    "RKE18_Set1_N3LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -17.33057294254367,
+      "Delta_Sv_n0_MeV": -1.5719715952090372,
+      "dE_PNM_n0_MeV": 4.383994259770875,
+      "dE_SNM_n0_MeV": 5.955965854979913
+    },
+    "RKE18_Set1_N3LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": -4.567925678490169,
+      "Delta_Sv_n0_MeV": -0.5697002730099587,
+      "dE_PNM_n0_MeV": 3.712154223622588,
+      "dE_SNM_n0_MeV": 4.281854496632547
+    },
+    "RKE18_Set1_N3LO|unreg": {
+      "Delta_L_n0_MeV": -11.506619176751926,
+      "Delta_Sv_n0_MeV": -1.1883566936573393,
+      "dE_PNM_n0_MeV": 5.1870972217778,
+      "dE_SNM_n0_MeV": 6.3754539154351395
+    },
+    "RKE18_Set1_N4LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -15.218181889842436,
+      "Delta_Sv_n0_MeV": -1.31611560175089,
+      "dE_PNM_n0_MeV": 4.361754261242932,
+      "dE_SNM_n0_MeV": 5.677869862993822
+    },
+    "RKE18_Set1_N4LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -12.772534032297449,
+      "Delta_Sv_n0_MeV": -1.1095223657728264,
+      "dE_PNM_n0_MeV": 4.74397219377301,
+      "dE_SNM_n0_MeV": 5.853494559545837
+    },
+    "RKE18_Set1_N4LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": -1.429987590724426,
+      "Delta_Sv_n0_MeV": -0.2190886918226962,
+      "dE_PNM_n0_MeV": 4.012858276456489,
+      "dE_SNM_n0_MeV": 4.2319469682791855
+    },
+    "RKE18_Set1_N4LO|unreg": {
+      "Delta_L_n0_MeV": -5.799229047566492,
+      "Delta_Sv_n0_MeV": -0.6510572452331429,
+      "dE_PNM_n0_MeV": 5.61335896284053,
+      "dE_SNM_n0_MeV": 6.264416208073673
+    },
+    "RKE18_Set2_N2LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -28.38982219166605,
+      "Delta_Sv_n0_MeV": -2.7820367553709215,
+      "dE_PNM_n0_MeV": 3.059037396014229,
+      "dE_SNM_n0_MeV": 5.8410741513851505
+    },
+    "RKE18_Set2_N2LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -27.596272712030082,
+      "Delta_Sv_n0_MeV": -2.6961409928139255,
+      "dE_PNM_n0_MeV": 3.328149501739626,
+      "dE_SNM_n0_MeV": 6.024290494553552
+    },
+    "RKE18_Set2_N2LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": -15.109238896057771,
+      "Delta_Sv_n0_MeV": -1.7268047739195564,
+      "dE_PNM_n0_MeV": 2.7864024610794997,
+      "dE_SNM_n0_MeV": 4.513207234999056
+    },
+    "RKE18_Set2_N2LO|unreg": {
+      "Delta_L_n0_MeV": -24.57351393901531,
+      "Delta_Sv_n0_MeV": -2.5096081637203502,
+      "dE_PNM_n0_MeV": 3.9411588083277183,
+      "dE_SNM_n0_MeV": 6.4507669720480685
+    },
+    "RKE18_Set2_N3LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -8.660381055975979,
+      "Delta_Sv_n0_MeV": -0.6864697311555856,
+      "dE_PNM_n0_MeV": 3.0590978518638328,
+      "dE_SNM_n0_MeV": 3.7455675830194184
+    },
+    "RKE18_Set2_N3LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -6.840199404662349,
+      "Delta_Sv_n0_MeV": -0.53384653559185,
+      "dE_PNM_n0_MeV": 3.32777137785144,
+      "dE_SNM_n0_MeV": 3.86161791344329
+    },
+    "RKE18_Set2_N3LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": 0.8711267014167209,
+      "Delta_Sv_n0_MeV": 0.06297695181702423,
+      "dE_PNM_n0_MeV": 2.7854205253840068,
+      "dE_SNM_n0_MeV": 2.7224435735669825
+    },
+    "RKE18_Set2_N3LO|unreg": {
+      "Delta_L_n0_MeV": -1.719132792402009,
+      "Delta_Sv_n0_MeV": -0.19575011941219644,
+      "dE_PNM_n0_MeV": 3.939449625050909,
+      "dE_SNM_n0_MeV": 4.1351997444631055
+    },
+    "RKE18_Set2_N4LO|jacobi_450MeV_n2": {
+      "Delta_L_n0_MeV": -10.159716829914476,
+      "Delta_Sv_n0_MeV": -0.8244162648571756,
+      "dE_PNM_n0_MeV": 3.1236645014997735,
+      "dE_SNM_n0_MeV": 3.948080766356949
+    },
+    "RKE18_Set2_N4LO|jacobi_500MeV_n2": {
+      "Delta_L_n0_MeV": -8.370789049289282,
+      "Delta_Sv_n0_MeV": -0.6726091351790462,
+      "dE_PNM_n0_MeV": 3.3984365402620815,
+      "dE_SNM_n0_MeV": 4.071045675441128
+    },
+    "RKE18_Set2_N4LO|local_500MeV_n2": {
+      "Delta_L_n0_MeV": 0.0893611020674232,
+      "Delta_Sv_n0_MeV": -0.02243294648032146,
+      "dE_PNM_n0_MeV": 2.826356939818067,
+      "dE_SNM_n0_MeV": 2.8487898862983885
+    },
+    "RKE18_Set2_N4LO|unreg": {
+      "Delta_L_n0_MeV": -3.27548822505682,
+      "Delta_Sv_n0_MeV": -0.3369062568507424,
+      "dE_PNM_n0_MeV": 4.024351668680036,
+      "dE_SNM_n0_MeV": 4.361257925530778
+    }
+  },
+  "tov_perturbation_shifts_baseline_calibrated": {
+    "N3LO_4N_jacobi_2.5fm_n4": {
+      "Lambda_14": 327.0264083802173,
+      "M_max_Msun": 2.1763848042492793,
+      "R_14_km": 12.568971622170103,
+      "R_Mmax_km": 10.616459652150613,
+      "dLambda_14": -5.043654428064826,
+      "dM_max_Msun": 0.0011575388955864518,
+      "dR_14_km": -0.053747908850503734
+    },
+    "N4LO_4N_exact_zero": {
+      "Lambda_14": 332.0700628082821,
+      "M_max_Msun": 2.175227265353693,
+      "R_14_km": 12.622719531020607,
+      "R_Mmax_km": 10.62552763448772,
+      "dLambda_14": 0.0,
+      "dM_max_Msun": 0.0,
+      "dR_14_km": 0.0
+    },
+    "N5LO_Kaiser12_Delta_unreg_taper2n0": {
+      "Lambda_14": 451.37068190433985,
+      "M_max_Msun": 2.163610555939871,
+      "R_14_km": 13.409967217263404,
+      "R_Mmax_km": 10.745499525474429,
+      "dLambda_14": 119.30061909605774,
+      "dM_max_Msun": -0.01161670941382198,
+      "dR_14_km": 0.7872476862427966
+    },
+    "N5LO_Set1_N2LO_j450_n2_taper2n0": {
+      "Lambda_14": 431.89774081579094,
+      "M_max_Msun": 2.162941935007559,
+      "R_14_km": 13.355151327738445,
+      "R_Mmax_km": 10.738874982577334,
+      "dLambda_14": 99.82767800750884,
+      "dM_max_Msun": -0.012285330346133883,
+      "dR_14_km": 0.7324317967178384
+    },
+    "N5LO_Set1_N2LO_j500_n2_taper2n0": {
+      "Lambda_14": 471.80153218313603,
+      "M_max_Msun": 2.160976374869668,
+      "R_14_km": 13.554870471943063,
+      "R_Mmax_km": 10.765860205679127,
+      "dLambda_14": 139.73146937485393,
+      "dM_max_Msun": -0.014250890484024836,
+      "dR_14_km": 0.9321509409224564
+    },
+    "N5LO_Set1_N2LO_local500_n2_taper2n0": {
+      "Lambda_14": 443.15955939252547,
+      "M_max_Msun": 2.162845164604661,
+      "R_14_km": 13.39974531217843,
+      "R_Mmax_km": 10.74477100056617,
+      "dLambda_14": 111.08949658424336,
+      "dM_max_Msun": -0.012382100749031899,
+      "dR_14_km": 0.777025781157823
+    },
+    "N5LO_Set1_N3LO_j500_n2_taper2n0": {
+      "Lambda_14": 1125.1220020841265,
+      "M_max_Msun": 2.153685398367597,
+      "R_14_km": 15.40113143373986,
+      "R_Mmax_km": 10.974793888562596,
+      "dLambda_14": 793.0519392758445,
+      "dM_max_Msun": -0.021541866986095837,
+      "dR_14_km": 2.7784119027192524
+    },
+    "baseline": {
+      "Lambda_14": 332.0700628082821,
+      "M_max_Msun": 2.175227265353693,
+      "R_14_km": 12.622719531020607,
+      "R_Mmax_km": 10.62552763448772
+    }
+  }
+}

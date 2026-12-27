@@ -1,0 +1,35 @@
+PY_O_REFUSED=True
+PYC_COUNT_BEFORE=0
+MANIFEST_OK=19/19
+CPP17_ZERO_WARNING_BUILD=OK
+SYMBOLIC_OKUBO_VERIFY=PASS nu5_total=38 (static=20, recoil=18) survivors=0 km7_err=0
+MPMATH_IV_VERIFY=PASS dps=80 km4_eq2_err=4.37e-16 k12_3ring_n0=7.4278805367545 k12_3p2_frac=0.1492
+CPP17_MC_BYTE_IDENTICAL=True
+EFT_UQ_TOV_VERIFY=PASS base_Mmax=2.1752 base_R14=12.6227 base_Lam14=332.1
+LIT_AUDIT_VERIFY=PASS checked=14 manual=7
+TAMPER_TESTS_REJECTED=22/22
+  PASS_REJECTED T01_manifest_byte_flip_proof_md
+  PASS_REJECTED T02_manifest_extra_file
+  PASS_REJECTED T03_manifest_forbidden_pdf
+  PASS_REJECTED T04_python_O_refusal_symbolic
+  PASS_REJECTED T05_python_O_refusal_mpmath_iv
+  PASS_REJECTED T06_tamper_nu5_survivor_count
+  PASS_REJECTED T07_tamper_km7_chiral_residual
+  PASS_REJECTED T08_tamper_k12_3ring_energy
+  PASS_REJECTED T09_tamper_classVII_sign
+  PASS_REJECTED T10_tamper_tov_nu5_zero_shift
+  PASS_REJECTED T11_tamper_delta_L_shift
+  PASS_REJECTED T12_tamper_lit_audit_fn5_sign
+  PASS_REJECTED T13_math_weinberg_parity_A4_D1_even
+  PASS_REJECTED T14_math_kaiser_c4_over_c3_sign
+  PASS_REJECTED T15_math_alpha_cancel_ratio_Af_Ae
+  PASS_REJECTED T16_math_K12_eq2_eq1_ratio_sign
+  PASS_REJECTED T17_math_km7_chiral_constant_flip
+  PASS_REJECTED T18_math_pnm_zero_channels_nonzero
+  PASS_REJECTED T19_math_hinderer_k2_limit_wrong
+  PASS_REJECTED T20_math_legacy_rho_q_identity
+  PASS_REJECTED T21_math_kruger_literal_A4_jacobi_negative
+  PASS_REJECTED T22_math_pnm_cD_channels_nonzero
+LEAK_HITS=0
+PYC_COUNT_AFTER=0
+ALL_CHECKS_PASSED

@@ -1,0 +1,26 @@
+{
+  "file_count": 19,
+  "files": {
+    "LICENSE": "8bf5460e19dba414fb9a5fc88399e3e64974c1b3629b6f39380009b41a450e2b",
+    "README.md": "38ca6b8ae30118d5c3876f47ead1d4e837d8e0217f3aac9217aaf9b00df14ae1",
+    "data/cpp_mc_results.json": "1e74e90e550d05c56b673eec79616c325649728b3c4d4def95029d115d93dfac",
+    "data/eft_uq_and_tov.json": "a0db5663cf4eed77b940aa098683f380c56d2bb24782e13a5e3930ff20e494a9",
+    "data/legacy_jobs_audit.json": "79fc54ec2a82688b0b9e4c4e8069a3561f50fe42dcd9b6388e947a5cd1d24347",
+    "data/literature_audit.json": "0f9cebf2fad20a25cbc1980c3834b71fabdec903ddd3218e6774c958d813f73e",
+    "data/mpmath_iv_results.json": "d1df3775a9648a488bfb4d57cc8afac7362ad02a7b36c1e5acf854f64dadcc8a",
+    "data/symbolic_proofs.json": "edf22ce605b90ab2003ba1cd7871164d55aee3097420c011d0cd2639d2176a78",
+    "log.md": "3fd2bd3f21506ce041be9cc3aee0bfddacf2899394310d7c6133b44cbda403d8",
+    "proof.md": "124e8877e8d6ebf8af9b015d286d2ee082ce9e15fea5e4cd39a59b16b34d0b97",
+    "src/audit_primary_sources.py": "72bc761d629a399cac44cbb7bf8692464466be891f066ba847338960fc9170c0",
+    "src/build_manifest.py": "2d25b2e366c646dcf727132032bbce0955ddad81c842fdc2f6ac3a53fb27ae3b",
+    "src/eft_uq_and_tov.py": "bf95e2eb09b99279e8ce82c4dd80c823868697f0a93a1f53b28d0776f3929b53",
+    "src/four_nf_mc.cpp": "d2e1d27f9350f9e14ec4353382cd3cb4aa33cf1476462c5f48812cab272a9522",
+    "src/interval_quadrature.py": "21cda867b4c8cbef776ab9a1f0f102a06f7f948a272ac4b06340e921db105a9f",
+    "src/symbolic_and_okubo.py": "af818af2f663ced732290de273160ae2a28e77a2969a39199ea9a5a3e9ab332b",
+    "src/tamper_suite.py": "6cf3dee9e8a41f29e86da70cbc0c36cdef6929fb116dbdb4793ac44be6cb662d",
+    "trace/events.jsonl": "1596f072a41ab785bf9f3919678a0740ce4be75798478ff9ae9edeaf7aecf457",
+    "verify.sh": "d2d96195433d191bcc2471506ace7c5aab871a1bfd1218426ecb9269bfba061f"
+  },
+  "problem": "PC-003730",
+  "schema": "pc-manifest/1"
+}
