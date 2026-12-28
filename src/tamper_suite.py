@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-22 real mathematical, physics, code, and manifest tamper tests for PC-003730.
+25 real mathematical, physics, code, and manifest tamper tests for PC-003730.
 Every test mutates an input/data/code invariant inside an isolated temporary directory
 (or in memory) and confirms the real verifier rejects it!
 """
@@ -149,17 +149,17 @@ def main():
                 raise RuntimeError("rejected")
     results.append(expect_fail("T09_tamper_classVII_sign", t09))
 
-    # 10. Tamper TOV N4LO exact zero shift (0.0 -> 0.001 Msun)
+    # 10. Tamper TOV N4LO assumed zero shift (0.0 -> 0.001 Msun)
     def t10():
         with tempfile.TemporaryDirectory() as td:
             bad = json.loads(json.dumps(uq))
-            bad["tov_perturbation_shifts_baseline_calibrated"]["N4LO_4N_exact_zero"]["dM_max_Msun"] = 0.001
+            bad["tov_perturbation_shifts_baseline_calibrated"]["N4LO_4N_assumed_zero"]["dM_max_Msun"] = 0.001
             p = os.path.join(td, "uq.json")
             json.dump(bad, open(p, "w"))
             r = subprocess.run([sys.executable, "-B", "src/eft_uq_and_tov.py", "--verify", "--out", p], capture_output=True)
             if r.returncode != 0:
                 raise RuntimeError("rejected")
-    results.append(expect_fail("T10_tamper_tov_nu5_zero_shift", t10))
+    results.append(expect_fail("T10_tamper_tov_nu5_assumed_zero_shift", t10))
 
     # 11. Tamper Delta L_n0 shift in eft_uq_and_tov.json
     def t11():
@@ -255,6 +255,45 @@ def main():
         z_mx = max(abs(row["basis_MeV"][k][0]) / row["basis_MeV"][k][1] for k in ("cD_c1", "cD_c3", "cD_cD"))
         assert exact_mx > 1e-12 or z_mx > 3.0, "cD PNM channels consistent with zero"
     results.append(expect_fail("T22_math_pnm_cD_channels_nonzero", t22))
+
+    # 23. Tamper momentum-resolved nu=5 cE_2gA_all4_nucleons residual (0 -> 1e-3)
+    def t23():
+        with tempfile.TemporaryDirectory() as td:
+            bad = json.loads(json.dumps(sym))
+            bad["momentum_resolved_okubo"]["nu5_connected_cases"]["cE_2gA_all4_nucleons"]["abs_AB"] = 1e-3
+            p = os.path.join(td, "sym.json")
+            json.dump(bad, open(p, "w"))
+            r = subprocess.run([sys.executable, "-B", "src/symbolic_and_okubo.py", "--verify", "--out", p], capture_output=True)
+            if r.returncode != 0:
+                raise RuntimeError("rejected")
+    results.append(expect_fail("T23_tamper_mom_resolved_nu5_cE", t23))
+
+    # 24. Tamper fixed_pointwise_truncation_model Lambda_b=600 MeV n=0.04 Kaiser12 crossing flag (False -> True)
+    def t24():
+        with tempfile.TemporaryDirectory() as td:
+            bad = json.loads(json.dumps(uq))
+            for r_row in bad["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"]:
+                if abs(r_row["n_fm3"] - 0.04) < 1e-9:
+                    r_row["exceeds_N4LO_pt_Kaiser12_Delta"] = True
+            p = os.path.join(td, "uq.json")
+            json.dump(bad, open(p, "w"))
+            r = subprocess.run([sys.executable, "-B", "src/eft_uq_and_tov.py", "--verify", "--out", p], capture_output=True)
+            if r.returncode != 0:
+                raise RuntimeError("rejected")
+    results.append(expect_fail("T24_tamper_Lb600_Kaiser12_n0p04_flag", t24))
+
+    # 25. Tamper Kaiser (2012) Fig. 13 matched total (omitting Sec. 2 shift -0.0532 MeV at SNM n0)
+    def t25():
+        with tempfile.TemporaryDirectory() as td:
+            bad = json.loads(json.dumps(lit))
+            c14 = next(x for x in bad["checked_by_calculation"] if x["id"] == "C14_Kaiser12_Fig13_matched_Sec2_Sec3_Sec4_totals")
+            c14["SNM_n0_fig13_matched_total_MeV"] = c14["SNM_n0_sec3_plus_sec4_subtotal_MeV"]
+            p = os.path.join(td, "lit.json")
+            json.dump(bad, open(p, "w"))
+            r = subprocess.run([sys.executable, "-B", "src/audit_primary_sources.py", "--verify", "--out", p], capture_output=True)
+            if r.returncode != 0:
+                raise RuntimeError("rejected")
+    results.append(expect_fail("T25_tamper_k12_fig13_omitted_sec2", t25))
 
     print(f"TAMPER_TESTS_REJECTED={len(results)}/{len(results)}")
     for nm, _ in results:

@@ -93,11 +93,19 @@ def main():
         },
         {
             "id": "C02_N4LO_nu5_vanishing_topology_and_Okubo",
-            "source": "Weinberg counting (nucl-th/0511025v1 Eq. (3); 2402.14032 Sec. 4.2 Eq. (4.6))",
+            "source": "Weinberg counting (nucl-th/0511025v1 Eq. (3); 2402.14032 Sec. 4.2 Eq. (4.6)); momentum-resolved standard static Okubo UT",
             "nu5_topologies_checked": sym["topology_enumeration"]["4N_nu5_total_count"],
             "nu5_parity_survivors": sym["topology_enumeration"]["4N_nu5_survivors"],
             "max_parity_identity_residual": sym["topology_enumeration"]["max_parity_identity_residual"],
-            "max_okubo_connected_4B_abs_V": max(v["max_abs_connected_4B"] for v in sym["okubo_matrix_tests"]["4N_N4LO_nu5_okubo"].values()),
+            "mom_resolved_nu5_cases_checked": len(sym["momentum_resolved_okubo"]["nu5_connected_cases"]),
+            "max_mom_resolved_nu5_abs_V": max(
+                v["abs_total"] if "abs_total" in v else (max(v["abs_AB"], v["abs_BA"]) if "abs_AB" in v else max(v.values()))
+                for v in sym["momentum_resolved_okubo"]["nu5_connected_cases"].values()
+            ),
+            "nu6_c3_c3_scalar_leg_abs_err": sym["momentum_resolved_okubo"]["nu6_scalar_leg_controls"]["c3_c3"]["abs_err"],
+            "nu6_cD_c3_scalar_leg_abs_err": sym["momentum_resolved_okubo"]["nu6_scalar_leg_controls"]["cD_c3"]["abs_err"],
+            "nu6_cD_cD_scalar_leg_abs_err": sym["momentum_resolved_okubo"]["nu6_scalar_leg_controls"]["cD_cD"]["abs_err"],
+            "disconnected_V2xV2_abs_total": sym["momentum_resolved_okubo"]["disconnected_control_V2_01_x_V2_23"]["abs_total"],
         },
         {
             "id": "C03_Tews13_PNM_N3LO_4N_n0",
@@ -207,14 +215,56 @@ def main():
             "Vk_SNM_X1r_mc_MeV": snm_unr_p022["Vk"][0] - snm_r2_p022["Vk"][0],
         },
         {
-            "id": "C14_Kaiser12_Sec3_plus_Sec4_totals",
-            "source": "arXiv:1209.4556v1 Figs. 5,7,9,11,12,13 (2.35 MeV SNM n0; 23.3 MeV SNM 2n0; 11.6 MeV PNM 2n0)",
+            "id": "C14_Kaiser12_Fig13_matched_Sec2_Sec3_Sec4_totals",
+            "source": "arXiv:1209.4556v1 Secs. 2-4 & Fig. 13 (2.35 MeV SNM n0; 23.3 MeV SNM 2n0; 11.6 MeV PNM 2n0)",
             "SNM_n0_3p2_over_3_frac": iv["self_checks"]["K12_SNM_3plus2_over_3_fraction"],
-            "SNM_n0_sec3_mc_plus_sec4_iv_MeV": k12_tot_mc + float(iv["kaiser_2012_delta_4n"]["SNM_n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
-            "SNM_2n0_sec3_mc_plus_sec4_iv_MeV": sum(find_k12_rec("SNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3)) + float(iv["kaiser_2012_delta_4n"]["SNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
-            "PNM_2n0_sec3_mc_plus_sec4_iv_MeV": sum(find_k12_rec("PNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3)) + float(iv["kaiser_2012_delta_4n"]["PNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
+            "SNM_n0_sec2_MeV": float(iv["kaiser_2012_delta_4n"]["SNM_n0"]["sec2_2ring_VeVf_MeV"]["mid"]) + mc["kaiser12_eq3_4_check"]["SNM_eq3_n0_MeV"][0],
+            "SNM_n0_sec3_plus_sec4_subtotal_MeV": k12_tot_mc + float(iv["kaiser_2012_delta_4n"]["SNM_n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
+            "SNM_n0_fig13_matched_total_MeV": (
+                float(iv["kaiser_2012_delta_4n"]["SNM_n0"]["sec2_2ring_VeVf_MeV"]["mid"])
+                + mc["kaiser12_eq3_4_check"]["SNM_eq3_n0_MeV"][0]
+                + k12_tot_mc
+                + float(iv["kaiser_2012_delta_4n"]["SNM_n0"]["sec4_doubleDelta_sum_MeV"]["mid"])
+            ),
+            "PNM_n0_sec2_MeV": float(iv["kaiser_2012_delta_4n"]["PNM_n0"]["sec2_2ring_VeVf_MeV"]["mid"]) + mc["kaiser12_eq3_4_check"]["PNM_eq4_n0_MeV"][0],
+            "PNM_n0_fig13_matched_total_MeV": (
+                float(iv["kaiser_2012_delta_4n"]["PNM_n0"]["sec2_2ring_VeVf_MeV"]["mid"])
+                + mc["kaiser12_eq3_4_check"]["PNM_eq4_n0_MeV"][0]
+                + sum(find_k12_rec("PNM", 0.16)["ring_3_2_1_MeV"][i][0] for i in range(3))
+                + float(iv["kaiser_2012_delta_4n"]["PNM_n0"]["sec4_doubleDelta_sum_MeV"]["mid"])
+            ),
+            "SNM_2n0_sec2_MeV": float(iv["kaiser_2012_delta_4n"]["SNM_2n0"]["sec2_2ring_VeVf_MeV"]["mid"]) + mc["kaiser12_eq3_4_check"]["SNM_eq3_2n0_MeV"][0],
+            "SNM_2n0_sec3_plus_sec4_subtotal_MeV": sum(find_k12_rec("SNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3)) + float(iv["kaiser_2012_delta_4n"]["SNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
+            "SNM_2n0_fig13_matched_total_MeV": (
+                float(iv["kaiser_2012_delta_4n"]["SNM_2n0"]["sec2_2ring_VeVf_MeV"]["mid"])
+                + mc["kaiser12_eq3_4_check"]["SNM_eq3_2n0_MeV"][0]
+                + sum(find_k12_rec("SNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3))
+                + float(iv["kaiser_2012_delta_4n"]["SNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"])
+            ),
+            "PNM_2n0_sec2_MeV": float(iv["kaiser_2012_delta_4n"]["PNM_2n0"]["sec2_2ring_VeVf_MeV"]["mid"]) + mc["kaiser12_eq3_4_check"]["PNM_eq4_2n0_MeV"][0],
+            "PNM_2n0_sec3_plus_sec4_subtotal_MeV": sum(find_k12_rec("PNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3)) + float(iv["kaiser_2012_delta_4n"]["PNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"]),
+            "PNM_2n0_fig13_matched_total_MeV": (
+                float(iv["kaiser_2012_delta_4n"]["PNM_2n0"]["sec2_2ring_VeVf_MeV"]["mid"])
+                + mc["kaiser12_eq3_4_check"]["PNM_eq4_2n0_MeV"][0]
+                + sum(find_k12_rec("PNM", 0.32)["ring_3_2_1_MeV"][i][0] for i in range(3))
+                + float(iv["kaiser_2012_delta_4n"]["PNM_2n0"]["sec4_doubleDelta_sum_MeV"]["mid"])
+            ),
             "KS_diff_err": iv["self_checks"]["KS_analytic_vs_diff_err"],
             "KT_diff_err": iv["self_checks"]["KT_analytic_vs_diff_err"],
+        },
+        {
+            "id": "C15_fixed_pointwise_truncation_Lb600_Kaiser12_crossings",
+            "source": "Fixed pointwise naturalness estimate (c_bar=1, E_ref=16(n/n0)^0.65) vs Drischler+ 2020 (arXiv:2004.07232v2) Lambda_b=600 MeV",
+            "n0p02_exceeds_Kaiser12": next(r for r in uq["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"] if abs(r["n_fm3"] - 0.02) < 1e-9)["exceeds_N4LO_pt_Kaiser12_Delta"],
+            "n0p02_ratio_Kaiser12": next(r for r in uq["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"] if abs(r["n_fm3"] - 0.02) < 1e-9)["ratio_Kaiser12_Delta_to_N4LO_pt"],
+            "n0p04_exceeds_Kaiser12": next(r for r in uq["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"] if abs(r["n_fm3"] - 0.04) < 1e-9)["exceeds_N4LO_pt_Kaiser12_Delta"],
+            "n0p04_ratio_Kaiser12": next(r for r in uq["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"] if abs(r["n_fm3"] - 0.04) < 1e-9)["ratio_Kaiser12_Delta_to_N4LO_pt"],
+            "n_ge_0p08_all_exceed_Kaiser12": all(
+                r["exceeds_N4LO_pt_Kaiser12_Delta"]
+                for r in uq["fixed_pointwise_truncation_model"]["Lambda_b_600MeV"]
+                if r["n_fm3"] >= 0.08
+            ),
+            "Set1_N2LO_j500_n0_abs_Delta_L_over_4p1": uq["symmetry_energy_shifts_n0"]["RKE18_Set1_N2LO|jacobi_500MeV_n2"]["size_ratio_abs_Delta_L_over_total_L_unc_4p1"],
         },
     ]
 

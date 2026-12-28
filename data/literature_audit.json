@@ -2,18 +2,23 @@
   "checked_by_calculation": [
     {
       "computed_Vl_coeff_2007": -3.7619264457107553,
-      "computed_Vn_coeff_2007": -4.1245079332847265e-16,
-      "fit_err": 6.965236501869003e-17,
+      "computed_Vn_coeff_2007": -4.0120662319918624e-16,
+      "fit_err": 7.636602603494341e-17,
       "id": "C01_Epelbaum_2005_vs_2007_fn5_sign",
       "source": "arXiv:nucl-th/0511025v1 Eq. (4) vs arXiv:0710.4250v1 Eqs. (3.41), (3.56), fn. 5"
     },
     {
+      "disconnected_V2xV2_abs_total": 1.1796119636642288e-16,
       "id": "C02_N4LO_nu5_vanishing_topology_and_Okubo",
-      "max_okubo_connected_4B_abs_V": 8.359247967715799e-16,
+      "max_mom_resolved_nu5_abs_V": 1.5959455978986625e-16,
       "max_parity_identity_residual": 0,
+      "mom_resolved_nu5_cases_checked": 11,
       "nu5_parity_survivors": 0,
       "nu5_topologies_checked": 38,
-      "source": "Weinberg counting (nucl-th/0511025v1 Eq. (3); 2402.14032 Sec. 4.2 Eq. (4.6))"
+      "nu6_c3_c3_scalar_leg_abs_err": 6.938893903907228e-18,
+      "nu6_cD_c3_scalar_leg_abs_err": 5.551115123125783e-17,
+      "nu6_cD_cD_scalar_leg_abs_err": 2.220446049250313e-16,
+      "source": "Weinberg counting (nucl-th/0511025v1 Eq. (3); 2402.14032 Sec. 4.2 Eq. (4.6)); momentum-resolved standard static Okubo UT"
     },
     {
       "diff_j25_minus_paper_MeV": 0.01090479883635273,
@@ -43,23 +48,23 @@
       "sympy_matrix_zero_failures": 0
     },
     {
-      "cpp_mc_12d_MeV": 7.430099096862,
-      "cpp_mc_serr_MeV": 0.006674303228375,
+      "cpp_mc_12d_MeV": 7.42493860969,
+      "cpp_mc_serr_MeV": 0.006671904630228,
       "id": "C06_Kaiser12_Eq6_SNM_3ring_n0",
-      "iv_minus_mc_MeV": -0.0022185601074999894,
-      "iv_minus_mc_sigma": 0.33240325343146643,
+      "iv_minus_mc_MeV": 0.0029419270645005824,
+      "iv_minus_mc_sigma": 0.4409426134737851,
       "mpmath_iv_MeV": 7.4278805367545,
       "paper_MeV": 7.42,
       "source": "arXiv:1209.4556v1 Eq. (6) & p. 7 (7.42 MeV)"
     },
     {
-      "cpp_mc_12d_MeV": -6.323118059362,
-      "cpp_mc_serr_MeV": 0.004968318511561,
+      "cpp_mc_12d_MeV": -6.317741140752,
+      "cpp_mc_serr_MeV": 0.004966650205115,
       "id": "C07_Kaiser12_Eq8_14_SNM_2ring_n0",
-      "iv_minus_mc_MeV": 0.00337223365549999,
-      "iv_minus_mc_sigma": 0.6787474771701915,
+      "iv_minus_mc_MeV": -0.0020046849544996803,
+      "iv_minus_mc_sigma": 0.403629180978986,
       "mpmath_iv_MeV": -6.3197458257065,
-      "sec3_total_mc_3plus2plus1_MeV": 2.548493718145001,
+      "sec3_total_mc_3plus2plus1_MeV": 2.5474118238349996,
       "source": "arXiv:1209.4556v1 Eqs. (8), (14)"
     },
     {
@@ -123,12 +128,30 @@
     {
       "KS_diff_err": 2.674423552649949e-51,
       "KT_diff_err": 2.293291411798388e-53,
-      "PNM_2n0_sec3_mc_plus_sec4_iv_MeV": 11.633941581525693,
-      "SNM_2n0_sec3_mc_plus_sec4_iv_MeV": 23.6477634965344,
+      "PNM_2n0_fig13_matched_total_MeV": 11.567722630639057,
+      "PNM_2n0_sec2_MeV": -0.052936648876644996,
+      "PNM_2n0_sec3_plus_sec4_subtotal_MeV": 11.620659279515703,
+      "PNM_n0_fig13_matched_total_MeV": 1.219258665633108,
+      "PNM_n0_sec2_MeV": -0.010642004684842,
+      "SNM_2n0_fig13_matched_total_MeV": 23.348817463737223,
+      "SNM_2n0_sec2_MeV": -0.33333245776717396,
+      "SNM_2n0_sec3_plus_sec4_subtotal_MeV": 23.682149921504397,
       "SNM_n0_3p2_over_3_frac": 0.14918585531426812,
-      "SNM_n0_sec3_mc_plus_sec4_iv_MeV": 2.402497819093441,
-      "id": "C14_Kaiser12_Sec3_plus_Sec4_totals",
-      "source": "arXiv:1209.4556v1 Figs. 5,7,9,11,12,13 (2.35 MeV SNM n0; 23.3 MeV SNM 2n0; 11.6 MeV PNM 2n0)"
+      "SNM_n0_fig13_matched_total_MeV": 2.3481886399322986,
+      "SNM_n0_sec2_MeV": -0.053227284851141,
+      "SNM_n0_sec3_plus_sec4_subtotal_MeV": 2.4014159247834397,
+      "id": "C14_Kaiser12_Fig13_matched_Sec2_Sec3_Sec4_totals",
+      "source": "arXiv:1209.4556v1 Secs. 2-4 & Fig. 13 (2.35 MeV SNM n0; 23.3 MeV SNM 2n0; 11.6 MeV PNM 2n0)"
+    },
+    {
+      "Set1_N2LO_j500_n0_abs_Delta_L_over_4p1": 4.620617074232864,
+      "id": "C15_fixed_pointwise_truncation_Lb600_Kaiser12_crossings",
+      "n0p02_exceeds_Kaiser12": false,
+      "n0p02_ratio_Kaiser12": 0.5218319319215935,
+      "n0p04_exceeds_Kaiser12": false,
+      "n0p04_ratio_Kaiser12": 0.9562434042025989,
+      "n_ge_0p08_all_exceed_Kaiser12": true,
+      "source": "Fixed pointwise naturalness estimate (c_bar=1, E_ref=16(n/n0)^0.65) vs Drischler+ 2020 (arXiv:2004.07232v2) Lambda_b=600 MeV"
     }
   ],
   "manual_reading_only": [

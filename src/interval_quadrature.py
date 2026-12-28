@@ -487,6 +487,7 @@ def main():
         ("SNM_2n0", 2 * N0, False), ("PNM_2n0", 2 * N0, True),
     ]:
         u = u_from_n(n_val, MPI_135, pnm)
+        s2_2r = k12_eq1_eq2(u, GA_130, MPI_135, pnm)
         r3 = k12_eq6_eq7(u, GA_130, MPI_135, DELTA_M, pnm)
         r2a = k12_eq8_eq9(u, GA_130, MPI_135, DELTA_M, pnm)
         r2b = k12_eq14_eq15(u, GA_130, MPI_135, DELTA_M, pnm)
@@ -496,6 +497,7 @@ def main():
         d1 = k12_eq27_eq28(u, GA_130, MPI_135, DELTA_M, pnm)
         k12_out[label] = {
             "u": iv_str(u),
+            "sec2_2ring_VeVf_MeV": iv_str(s2_2r),
             "sec3_3ring_MeV": iv_str(r3),
             "sec3_2ring_eq8_9_MeV": iv_str(r2a),
             "sec3_2ring_eq14_15_MeV": iv_str(r2b),
@@ -506,7 +508,8 @@ def main():
             "sec4_doubleDelta_2ring_MeV": iv_str(d2),
             "sec4_doubleDelta_1ring_MeV": iv_str(d1),
             "sec4_doubleDelta_sum_MeV": iv_str(d2 + d1),
-            "sum_all_except_X1ring_MeV": iv_str(r3 + r2a + r2b + r1U + r1Z + d2 + d1),
+            "sec3_plus_sec4_except_X1ring_MeV": iv_str(r3 + r2a + r2b + r1U + r1Z + d2 + d1),
+            "sec2_plus_sec3_plus_sec4_except_1ring_MeV": iv_str(s2_2r + r3 + r2a + r2b + r1U + r1Z + d2 + d1),
         }
 
     # Check K12 Sec. 3 3-ring at SNM n0 matches printed 7.42 MeV (7.42788 MeV)

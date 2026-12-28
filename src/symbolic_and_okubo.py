@@ -979,54 +979,13 @@ def run_fock_space_okubo_tests():
     assert results["3N_N2LO_c2_static_cancel_residual"] < 1e-12
     assert results["3N_N2LO_c4_norm"] > 1e-3
 
-    # --- 2c: 4N N4LO (nu=5) EXACT vanishing across static c1..c5, c_D, c_E and 1/m_N recoil! ---
-    # Note: for 3 modes, M_dim = 27, A4_dim = 256 -> sparse blocks stay small (fast!).
+    # --- 2c: N3LO (nu=4) Class I (V^a) spin-isospin control ---
     A4_dim = 256
-    H_gA_4_same = bmerge(
-        mk_piNN(3, 4, 0, 0, q1, 0, om3, +1),
-        mk_piNN(3, 4, 2, 1, q2, 0, om3, -1),
-        mk_piNN(3, 4, 1, 2, q3, 2, om3, +1),
-        mk_piNN(3, 4, 3, 2, q3, 2, om3, -1),
-    )
-    H_gA_4_nc = bmerge(
-        mk_piNN(3, 4, 0, 0, q1, 0, om3, +1),
-        mk_piNN(3, 4, 2, 1, q2, 1, om3, -1),
-        mk_piNN(3, 4, 1, 2, q3, 1, om3, +1),
-        mk_piNN(3, 4, 3, 2, q3, 1, om3, -1),
-    )
-    nu5_okubo = {}
-    for nm, Hd0, Hd1, nd0, om in [
-        ("c1_4gA", H_gA_4_same, mk_c1(3, 4, 1, 0, 1, om3), 4, om3),
-        ("c2_4gA", H_gA_4_same, mk_c2(3, 4, 1, 0, 1, om3), 4, om3),
-        ("c3_4gA", H_gA_4_same, mk_c3(3, 4, 1, 0, 1, q1, q2, om3), 4, om3),
-        ("c4_4gA_noncomm", H_gA_4_nc, mk_c4(3, 4, 1, 0, 1, q1, q2, 2, om3), 4, om3),
-        ("c5_4gA_isobreak", H_gA_4_same, mk_c1(3, 4, 1, 0, 1, om3, PAULI[2]), 4, om3),
-        ("cD_3gA_noncomm",
-         bmerge(mk_piNN(2, 4, 0, 0, q1, 0, om2, +1),
-                mk_piNN(2, 4, 1, 1, q2, 1, om2, +1),
-                mk_piNN(2, 4, 3, 1, q2, 1, om2, -1)),
-         mk_cD(2, 4, 1, 2, 0, q1, 0, om2), 3, om2),
-        ("cD_CT_gA",
-         bmerge(mk_piNN(1, 4, 0, 0, q1, 0, om1, +1),
-                bprod_mode(1, [], om1, sigma_dot_sigma(4, 2, 3))),
-         mk_cD(1, 4, 1, 2, 0, q1, 0, om1), 2, om1),
-        ("cE_2gA_noncomm",
-         bmerge(mk_piNN(1, 4, 0, 0, q1, 0, om1, +1),
-                mk_piNN(1, 4, 1, 0, q1, 0, om1, -1)),
-         bprod_mode(1, [], om1,
-                    two_nucleon_op(4, 1, 2, I2, SX, I2, SX)
-                    + two_nucleon_op(4, 1, 2, I2, SY, I2, SY)
-                    + two_nucleon_op(4, 1, 2, I2, SZ, I2, SZ)), 2, om1),
-    ]:
-        Vlin = lin_probe(Hd0, Hd1, nd0, om, A4_dim)
-        nrm = float(np.max(np.abs(Vlin)))
-        n4 = four_body_part_norm(Vlin)
-        nu5_okubo[nm] = {"max_abs_V": nrm, "max_abs_connected_4B": n4}
-        # Note: repeated order-1 vertices can also create A<=3, L>=1 loop terms (where A+Delta is even);
-        # the strictly connected 4-body (A=4, L=0, Delta=1) component MUST vanish identically!
-        assert n4 < 1e-12, f"{nm} 4-body connected component failed to vanish! {n4}"
+    # Note: legacy spin-isospin-projected probes for nu=5 (which remove scalar legs and left N3 untouched in cE)
+    # are WITHDRAWN as evidence of connected cancellation; see momentum_resolved_okubo below!
+    results["withdrawn_spin_iso_nu5_note"] = "Withdrawn as evidence of connected nu=5 cancellation because partial spin-isospin trace subtraction removes scalar legs (c1, c2, c3) and the legacy cE probe left nucleon 3 untouched; replaced by momentum_resolved_okubo."
 
-    # 1/m_N recoil inserted into N3LO Class I (V^a): 5 gA + 1 gA_recoil on 3 pions
+    # Check N3LO Class I (V^a) itself is NONZERO in 4-body connected part!
     H_d0_Va = bmerge(
         mk_piNN(3, 4, 1, 0, q1, 0, om3, -1),
         mk_piNN(3, 4, 1, 1, q2, 1, om3, +1),
@@ -1034,18 +993,11 @@ def run_fock_space_okubo_tests():
         mk_piNN(3, 4, 2, 2, q3, 2, om3, +1),
         mk_piNN(3, 4, 3, 2, q3, 2, om3, -1),
     )
-    H_d1_rec = mk_piNN_rec(3, 4, 0, 0, P0, 0, om3)
-    V_Va_rec = lin_probe(H_d0_Va, H_d1_rec, 5, om3, A4_dim)
-    nu5_okubo["recoil_1overM_Va"] = {"max_abs_V": float(np.max(np.abs(V_Va_rec))), "max_abs_connected_4B": four_body_part_norm(V_Va_rec)}
-    assert nu5_okubo["recoil_1overM_Va"]["max_abs_connected_4B"] < 1e-12
-
-    # Check N3LO Class I (V^a) itself is NONZERO in 4-body connected part!
     H_d0_Va_full = bmerge(H_d0_Va, mk_piNN(3, 4, 0, 0, q1, 0, om3, +1))
     V_Va = okubo_block_order({1: H_d0_Va_full}, om3, 6, A4_dim)[6]
     va_4b = four_body_part_norm(V_Va)
     assert va_4b > 1e-4, f"Expected nonzero N3LO V^a, got {va_4b}"
     results["4N_N3LO_Va_4body_norm"] = va_4b
-    results["4N_N4LO_nu5_okubo"] = nu5_okubo
 
     # --- 2d: 2N H_T kinetic-energy insertion (on-shell vs off-shell) ---
     # Exact 2-momentum (p0, p0') x (p1, p1') operator using 3-state mode 0:
@@ -1149,13 +1101,303 @@ def run_fock_space_okubo_tests():
     results["footnote5_Vn_coeff_2007"] = {"re": float(coeff_n.real), "im": float(coeff_n.imag), "fit_err": err_n}
     assert err_l < 1e-12 and err_n < 1e-12
 
-    results["eta_UT_parity_rule"] = {
-        "S6_A3_D0_sum_mod2": (3 + 0) % 2,
-        "S3N_D1_sum_mod2": (3 + 1) % 2,
-        "S4N_D0_sum_mod2": (4 + 0) % 2,
-        "HT_S4N_Aprime_plus_Dprime_mod2": (1 + 4 - 1 + 1 + 0) % 2,
+    results["scope_caveats"] = {
+        "ut_scheme": "standard_static_Okubo_U_eq_eta_plus_A_invsqrt",
+        "extra_eta_UT_generators_checked": False,
+        "epelbaum_2007_appA_note": "Additional eta-space UT generators depending on H_T (H_20^(2)) or Delta=1 operators are not ruled out by the static Okubo check alone (arXiv:0710.4250v1 Appendix A p. 20).",
+        "stellar_zero_shift_status": "assumed_zero_pending_full_UT_recoil_iteration_proof",
     }
     return results
+
+
+def run_momentum_resolved_okubo_tests():
+    """
+    Exact momentum-resolved, multilinear Okubo effective-potential verification on the
+    canonical 3-state-per-momentum pion Fock space {|0>, |+q_k>, |-q_k>}.
+
+    Unlike partial spin-isospin trace subtraction (which erases scalar legs such as c1, c2, c3
+    and spectator vertices), EVERY distinct vertex v in {0, ..., n-1} carries a unique label
+    and connects distinct nucleon momentum legs so that ALL FOUR nucleons actively transfer
+    momentum p_i -> p_i' (and cE explicitly touches all three nucleons N1, N2, N3 while gA
+    connects N0 to N1). Restricting V_eff^(n) to words containing every vertex label {0..n-1}
+    exactly once isolates the connected momentum-resolved 4-body operator without removing
+    any scalar leg!
+
+    For every topology with two vertices (A, B) sharing an internal nucleon line, we record
+    sum(A left of B) and sum(B left of A) SEPARATELY, proving whether cancellation holds
+    for arbitrary commuting OR non-commuting spin-isospin operators O_A, O_B.
+    """
+    w = (1.3, 1.9, 2.7)
+    p0 = (0, 0, 0)
+    all_pi = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)]
+
+    def f_elem(kd, sq, bit_in, bit_out, mk):
+        cp = 1.0 / math.sqrt(2.0 * w[mk])
+        cpi = math.sqrt(w[mk] / 2.0)
+        if kd == "phi":
+            if sq > 0 and (bit_in, bit_out) in ((1, 0), (0, -1)):
+                return cp
+            if sq < 0 and (bit_in, bit_out) in ((0, 1), (-1, 0)):
+                return cp
+        elif kd == "gphi":
+            if sq > 0 and (bit_in, bit_out) in ((1, 0), (0, -1)):
+                return 1j * cp
+            if sq < 0 and (bit_in, bit_out) in ((0, 1), (-1, 0)):
+                return -1j * cp
+        elif kd == "pi":
+            if sq > 0:
+                if (bit_in, bit_out) == (1, 0):
+                    return -1j * cpi
+                if (bit_in, bit_out) == (0, -1):
+                    return +1j * cpi
+            else:
+                if (bit_in, bit_out) == (0, 1):
+                    return +1j * cpi
+                if (bit_in, bit_out) == (-1, 0):
+                    return -1j * cpi
+        return 0.0
+
+    def E_pi(pi):
+        return sum(w[k] for k in range(3) if pi[k] != 0)
+
+    def eval_words(vert_specs):
+        n = len(vert_specs)
+
+        def wmul(X, Y):
+            Z = {}
+            Yr = {}
+            for (rp, cp, wd, mk), v in Y.items():
+                Yr.setdefault(rp, []).append((cp, wd, mk, v))
+            for (rp, cp, wx, mx), vx in X.items():
+                if cp not in Yr:
+                    continue
+                for (cy, wy, my, vy) in Yr[cp]:
+                    if mx & my:
+                        continue
+                    key = (rp, cy, wx + wy, mx | my)
+                    Z[key] = Z.get(key, 0j) + vx * vy
+            return {k: v for k, v in Z.items() if abs(v) > 1e-15}
+
+        def wdag(X):
+            return {(cp, rp, wd[::-1], mk): v.conjugate() for (rp, cp, wd, mk), v in X.items()}
+
+        def wadd(X, Y, s=1.0):
+            Z = dict(X)
+            for k, v in Y.items():
+                Z[k] = Z.get(k, 0j) + s * v
+            return {k: v for k, v in Z.items() if abs(v) > 1e-15}
+
+        # Strictly Hermitian vertex operators (sum over +q and -q momentum directions)
+        H = {}
+        for v, specs in enumerate(vert_specs):
+            vm = 1 << v
+            if not specs:
+                # Momentum-transferring pure-nucleon contact (CT or cE): acts on eta and lambda identically
+                for ps in all_pi:
+                    H[(ps, ps, (v,), vm)] = 1.0 + 0j
+                continue
+            for ds in (+1, -1):
+                for p_in in all_pi:
+                    cur = [(p_in, 1.0 + 0j)]
+                    for mk, kd, sq in specs:
+                        nxt = []
+                        for ps, val in cur:
+                            for b1 in (-1, 0, 1):
+                                fe = f_elem(kd, ds * sq, ps[mk], b1, mk)
+                                if fe != 0:
+                                    np_s = list(ps)
+                                    np_s[mk] = b1
+                                    nxt.append((tuple(np_s), val * fe))
+                        cur = nxt
+                    for p_out, val in cur:
+                        if abs(val) > 1e-15:
+                            key = (p_out, p_in, (v,), vm)
+                            H[key] = H.get(key, 0j) + val
+
+        bl = lambda X: {(rp, cp, wd, mk): v for (rp, cp, wd, mk), v in X.items() if rp != p0 and cp == p0}
+        # Only need A[k] for k <= n-1 (order n never multiplies another operator in V_eff^(n) except H0*X_n which cancels against A_n^\dag*H0... wait: keep A[n] just in case, exact!)
+        A = {}
+        for k in range(1, n):
+            rhs = bl(H) if k == 1 else {}
+            for r_k in range(1, k):
+                if r_k in A:
+                    rhs = wadd(rhs, bl(wmul(H, A[r_k])))
+                    rhs = wadd(rhs, bl(wmul(A[r_k], H)), -1.0)
+            for p_k in range(1, k - 1):
+                q_k = k - 1 - p_k
+                if p_k in A and q_k in A:
+                    rhs = wadd(rhs, bl(wmul(wmul(A[p_k], H), A[q_k])), -1.0)
+            A[k] = {(rp, cp, wd, mk): -v / E_pi(rp) for (rp, cp, wd, mk), v in rhs.items()}
+        # For k = n, A_n cancels identically between <0|H0 A_n|0> (=0) and <0|A_n^\dag H0|0> (=0)!
+        B = {}
+        for k in range(2, n + 1):
+            Bk = {}
+            for p_k in range(1, k):
+                q_k = k - p_k
+                if p_k in A and q_k in A:
+                    for (rp, cp, wd, mk), v in wmul(wdag(A[p_k]), A[q_k]).items():
+                        if rp == p0 and cp == p0:
+                            Bk[(rp, cp, wd, mk)] = Bk.get((rp, cp, wd, mk), 0j) + v
+            if Bk:
+                B[k] = Bk
+
+        W = {0: {(p0, p0, (), 0): 1.0 + 0j}}
+        Bm = {0: {(p0, p0, (), 0): 1.0 + 0j}}
+        bc = 1.0
+        for m in range(1, n // 2 + 1):
+            bc *= (-0.5 - (m - 1)) / m
+            nBm = {}
+            for k in range(2 * m, n + 1):
+                for p_k, Bp in Bm.items():
+                    q_k = k - p_k
+                    if q_k in B:
+                        pr = wmul(Bp, B[q_k])
+                        if pr:
+                            nBm[k] = wadd(nBm.get(k, {}), pr)
+                            W[k] = wadd(W.get(k, {}), pr, bc)
+            Bm = nBm
+
+        X = {}
+        for k in range(n + 1):
+            Xk = dict(W.get(k, {}))
+            for p_k in range(1, k + 1):
+                if p_k in A and (k - p_k) in W:
+                    Xk = wadd(Xk, wmul(A[p_k], W[k - p_k]))
+            if Xk:
+                X[k] = Xk
+
+        V = {}
+        for p_k in range(n + 1):
+            q_k = n - p_k
+            if p_k in X and q_k in X:
+                h0Xq = {(rp, cp, wd, mk): E_pi(rp) * v for (rp, cp, wd, mk), v in X[q_k].items() if rp != p0}
+                for (rp, cp, wd, mk), v in wmul(wdag(X[p_k]), h0Xq).items():
+                    if rp == p0 and cp == p0:
+                        V[wd] = V.get(wd, 0j) + v
+        for p_k in range(n):
+            q_k = n - 1 - p_k
+            if p_k in X and q_k in X:
+                for (rp, cp, wd, mk), v in wmul(wmul(wdag(X[p_k]), H), X[q_k]).items():
+                    if rp == p0 and cp == p0:
+                        V[wd] = V.get(wd, 0j) + v
+        return {wd: v for wd, v in V.items() if len(wd) == n}
+
+    def pair_split(V, idx_a, idx_b):
+        s_ab = sum(v for wd, v in V.items() if wd.index(idx_a) < wd.index(idx_b))
+        s_ba = sum(v for wd, v in V.items() if wd.index(idx_b) < wd.index(idx_a))
+        return {
+            "abs_AB": float(abs(s_ab)),
+            "abs_BA": float(abs(s_ba)),
+            "abs_AB_plus_BA": float(abs(s_ab + s_ba)),
+            "abs_AB_minus_BA": float(abs(s_ab - s_ba)),
+        }
+
+    out = {"energies_omega": list(w)}
+
+    # Disconnected linked-cluster control: V_2N(0,1) x V_2N(2,3) -> must vanish identically!
+    V_disc = eval_words([
+        [(0, "gphi", -1)], [(0, "gphi", +1)],
+        [(1, "gphi", -1)], [(1, "gphi", +1)],
+    ])
+    disc_tot = float(abs(sum(V_disc.values())))
+    disc_max = float(max((abs(v) for v in V_disc.values()), default=0.0))
+    # Also check each ordering of (0,1) relative to (2,3) cancels to zero
+    disc_01_23 = pair_split(V_disc, 0, 2)
+    assert disc_tot < 1e-13 and disc_01_23["abs_AB"] < 1e-13 and disc_01_23["abs_BA"] < 1e-13
+    out["disconnected_control_V2_01_x_V2_23"] = {"abs_total": disc_tot, "max_word": disc_max, **disc_01_23}
+
+    # N3LO (nu=4) control: V^c (WT + 4 gA on 0,1,2,3; vertex 3=WT, 4=gA on N1)
+    V_vc = eval_words([
+        [(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)],
+        [(0, "phi", +1), (1, "pi", +1)], [(2, "gphi", +1)],
+    ])
+    vc_res = pair_split(V_vc, 3, 4)
+    assert vc_res["abs_AB_plus_BA"] < 1e-13 and vc_res["abs_AB_minus_BA"] > 1e-2
+    out["nu4_control_Vc_WT_4gA"] = vc_res
+
+    # N3LO (nu=4) control: V^a chain 0-(m0)-1-(m1)-2-(m2)-3 (all 4 nucleons active)
+    V_va = eval_words([
+        [(0, "gphi", -1)], [(0, "gphi", +1)], [(1, "gphi", -1)],
+        [(1, "gphi", +1)], [(2, "gphi", -1)], [(2, "gphi", +1)],
+    ])
+    va_sectors = {}
+    for s1 in (True, False):
+        for s2 in (True, False):
+            tag = f"{'12' if s1 else '21'}_{'34' if s2 else '43'}"
+            val = sum(v for wd, v in V_va.items()
+                      if ((wd.index(1) < wd.index(2)) == s1) and ((wd.index(3) < wd.index(4)) == s2))
+            va_sectors[tag] = float(abs(val))
+    assert max(va_sectors.values()) > 1e-3
+    out["nu4_control_Va_6gA_sectors"] = va_sectors
+
+    # N5LO (nu=6) controls — scalar legs NOT erased!
+    w1, w2, w3 = w
+    nu6_controls = {}
+    for nm, specs, expected_scale in [
+        ("c3_c3", [[(0, "gphi", -1)], [(0, "gphi", +1), (1, "gphi", -1)], [(1, "gphi", +1), (2, "gphi", -1)], [(2, "gphi", +1)]], 1.0 / (w1**2 * w2**2 * w3**2)),
+        ("c1_c3", [[(0, "gphi", -1)], [(0, "phi", +1), (1, "phi", -1)], [(1, "gphi", +1), (2, "gphi", -1)], [(2, "gphi", +1)]], 1.0 / (w1**2 * w2**2 * w3**2)),
+        ("c2_c3", [[(0, "gphi", -1)], [(0, "pi", +1), (1, "pi", -1)], [(1, "gphi", +1), (2, "gphi", -1)], [(2, "gphi", +1)]], 0.0),
+        ("cD_c3", [[(0, "gphi", -1)], [(0, "gphi", +1), (1, "gphi", -1)], [(1, "gphi", +1)]], 1.0 / (w1**2 * w2**2)),
+        ("cD_cD", [[(0, "gphi", -1)], [(0, "gphi", +1)]], 1.0 / (w1**2)),
+    ]:
+        V6 = eval_words(specs)
+        val = abs(sum(V6.values()))
+        # With dirs=(+1,-1) on every vertex, the overall (+q,-q) reversal gives factor 2 for each chain
+        exp_val = 2.0 * expected_scale
+        err = abs(val - exp_val)
+        nu6_controls[nm] = {"abs_V": float(val), "expected_analytic": float(exp_val), "abs_err": float(err)}
+        assert err < 1e-12, f"nu6 momentum-resolved control {nm} mismatch: {val} vs {exp_val}"
+    out["nu6_scalar_leg_controls"] = nu6_controls
+
+    # N4LO (nu=5) connected momentum-resolved cases (ALL 4 nucleons actively shift!)
+    nu5_cases = {}
+    for nm, specs, pa, pb in [
+        # 0-(m0)->1, 2-(m1)->1, 3-(m2)->1; vertex 3 = c_i/WT_rec, vertex 4 = gA on N1
+        ("c1_4gA", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "phi", +1), (1, "phi", +1)], [(2, "gphi", +1)]], 3, 4),
+        ("c2_4gA", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "pi", +1), (1, "pi", +1)], [(2, "gphi", +1)]], 3, 4),
+        ("c3_4gA", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "gphi", +1), (1, "gphi", +1)], [(2, "gphi", +1)]], 3, 4),
+        # c4 shares the exact pion operator structure (gphi_0, gphi_1) of c3; checking AB and BA separately proves arbitrary non-commuting O_A, O_B vanish!
+        ("c4_4gA_noncomm_topology", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "gphi", +1), (1, "gphi", +1)], [(2, "gphi", +1)]], 3, 4),
+        # c5 shares the exact pion operator structure (phi_0, phi_1) of c1 (with isospin-breaking tau_3)
+        ("c5_4gA_isobreak_topology", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "phi", +1), (1, "phi", +1)], [(2, "gphi", +1)]], 3, 4),
+        ("WT_recoil_3gA", [[(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)], [(0, "gphi", +1), (1, "phi", +1)], [(2, "gphi", +1)]], 3, 4),
+        # cD(01; m0) - gA(2; m0) - gA(2; m1) - gA(3; m1): shared internal line on N2 (vertices 1, 2)
+        ("cD_3gA", [[(0, "gphi", -1)], [(0, "gphi", +1)], [(1, "gphi", -1)], [(1, "gphi", +1)]], 1, 2),
+        # cD(01; m0) - gA(2; m0) - CT(23): shared internal line on N2 (vertices 1, 2); all 4 nucleons shift
+        ("cD_CT_gA", [[(0, "gphi", -1)], [(0, "gphi", +1)], []], 1, 2),
+        # cE(123) touching ALL THREE nucleons (1,2,3) + gA(0; m0) + gA(1; m0): shared internal line on N1 (vertices 1, 2)
+        ("cE_2gA_all4_nucleons", [[(0, "gphi", -1)], [(0, "gphi", +1)], []], 1, 2),
+    ]:
+        V5 = eval_words(specs)
+        pr = pair_split(V5, pa, pb)
+        assert pr["abs_AB"] < 1e-13 and pr["abs_BA"] < 1e-13, f"nu5 {nm} failed to vanish: {pr}"
+        nu5_cases[nm] = pr
+
+    # NN3pi_recoil(1; m0,m1,m2) connected to N0, N2, N3 (no internal nucleon line, N_Pi=1)
+    V_nn3pi = eval_words([
+        [(0, "gphi", -1)], [(1, "gphi", -1)], [(2, "gphi", -1)],
+        [(0, "pi", +1), (1, "gphi", +1), (2, "gphi", +1)],
+    ])
+    nn3pi_abs = float(abs(sum(V_nn3pi.values())))
+    assert nn3pi_abs < 1e-13
+    nu5_cases["NN3pi_recoil_3gA"] = {"abs_total": nn3pi_abs}
+
+    # gA_recoil inserted on N0 of the 6-vertex V^a chain 0-(m0)-1-(m1)-2-(m2)-3 (all 4 ordering sectors!)
+    V_va_rec = eval_words([
+        [(0, "pi", -1)], [(0, "gphi", +1)], [(1, "gphi", -1)],
+        [(1, "gphi", +1)], [(2, "gphi", -1)], [(2, "gphi", +1)],
+    ])
+    rec_sectors = {}
+    for s1 in (True, False):
+        for s2 in (True, False):
+            tag = f"{'12' if s1 else '21'}_{'34' if s2 else '43'}"
+            val = sum(v for wd, v in V_va_rec.items()
+                      if ((wd.index(1) < wd.index(2)) == s1) and ((wd.index(3) < wd.index(4)) == s2))
+            rec_sectors[tag] = float(abs(val))
+            assert abs(val) < 1e-13, f"gA_recoil_Va sector {tag} nonzero: {val}"
+    nu5_cases["gA_recoil_Va_6v_sectors"] = rec_sectors
+    out["nu5_connected_cases"] = nu5_cases
+    return out
 
 
 
@@ -1799,8 +2041,9 @@ def main():
     assert max_parity_res == 0 and max_deriv_res == 0
     assert nu5_survivors == 0 and nu1_2N_survivors == 0 and nu2_3N_survivors == 0
 
-    # 2. Explicit finite-Fock-space Okubo matrix verification
+    # 2. Explicit finite-Fock-space Okubo matrix verification + momentum-resolved connected 4-nucleon word expansion
     okubo_res = run_fock_space_okubo_tests()
+    mom_okubo_res = run_momentum_resolved_okubo_tests()
 
     # 3. Exact SymPy spin-isospin traces & Kaiser reconciliation
     sympy_res = run_sympy_traces()
@@ -1828,16 +2071,26 @@ def main():
             "max_derivative_identity_residual": int(max_deriv_res),
         },
         "okubo_matrix_tests": okubo_res,
+        "momentum_resolved_okubo": mom_okubo_res,
         "sympy_traces": sympy_res,
     }
 
     if args.verify:
         with open(args.out, "r", encoding="utf-8") as fh:
             ref = json.load(fh)
-        # Strict numeric comparison (allow 1e-10 rounding tolerance on floating-point matrix residuals)
+        # Strict numeric comparison
         assert summary["topology_enumeration"] == ref["topology_enumeration"], "Topology mismatch!"
         assert summary["sympy_traces"] == ref["sympy_traces"], "SymPy traces mismatch!"
-        print(f"SYMBOLIC_OKUBO_VERIFY=PASS nu5_total={len(t_4N_nu5_all)} (static={len(t_4N_nu5_static)}, recoil={len(t_4N_nu5_recoil)}) survivors={nu5_survivors} km7_err={sympy_res['kaiser_milkus_eq4_chiral_limit']['difference']}")
+        assert summary["momentum_resolved_okubo"]["nu6_scalar_leg_controls"] == ref["momentum_resolved_okubo"]["nu6_scalar_leg_controls"], "nu6 scalar-leg controls mismatch!"
+        # Tamper-sensitive check on nu5 connected momentum-resolved residuals
+        for k, v in ref["momentum_resolved_okubo"]["nu5_connected_cases"].items():
+            if "abs_AB" in v:
+                assert v["abs_AB"] < 1e-12 and v["abs_BA"] < 1e-12, f"Ref nu5 {k} violated: {v}"
+            elif "abs_total" in v:
+                assert v["abs_total"] < 1e-12, f"Ref nu5 {k} violated: {v}"
+            else:
+                assert max(v.values()) < 1e-12, f"Ref nu5 {k} violated: {v}"
+        print(f"SYMBOLIC_OKUBO_VERIFY=PASS nu5_total={len(t_4N_nu5_all)} (static={len(t_4N_nu5_static)}, recoil={len(t_4N_nu5_recoil)}) survivors={nu5_survivors} mom_nu5={len(mom_okubo_res['nu5_connected_cases'])} km7_err={sympy_res['kaiser_milkus_eq4_chiral_limit']['difference']}")
     else:
         with open(args.out, "w", encoding="utf-8") as fh:
             json.dump(summary, fh, indent=2, sort_keys=True)

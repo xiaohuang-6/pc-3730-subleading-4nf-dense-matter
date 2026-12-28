@@ -1,6 +1,125 @@
 {
+  "momentum_resolved_okubo": {
+    "disconnected_control_V2_01_x_V2_23": {
+      "abs_AB": 3.469446951953614e-17,
+      "abs_AB_minus_BA": 1.942890293094024e-16,
+      "abs_AB_plus_BA": 1.249000902703301e-16,
+      "abs_BA": 1.5959455978986625e-16,
+      "abs_total": 1.1796119636642288e-16,
+      "max_word": 0.10617667546627987
+    },
+    "energies_omega": [
+      1.3,
+      1.9,
+      2.7
+    ],
+    "nu4_control_Va_6gA_sectors": {
+      "12_34": 0.06460966275862004,
+      "12_43": 0.06460966275862004,
+      "21_34": 0.06460966275861996,
+      "21_43": 0.06460966275862004
+    },
+    "nu4_control_Vc_WT_4gA": {
+      "abs_AB": 0.031618488185005685,
+      "abs_AB_minus_BA": 0.06323697637001137,
+      "abs_AB_plus_BA": 0.0,
+      "abs_BA": 0.031618488185005685
+    },
+    "nu5_connected_cases": {
+      "NN3pi_recoil_3gA": {
+        "abs_total": 0.0
+      },
+      "WT_recoil_3gA": {
+        "abs_AB": 0.0,
+        "abs_AB_minus_BA": 0.0,
+        "abs_AB_plus_BA": 0.0,
+        "abs_BA": 0.0
+      },
+      "c1_4gA": {
+        "abs_AB": 2.3093506273941244e-17,
+        "abs_AB_minus_BA": 2.927345865710862e-18,
+        "abs_AB_plus_BA": 4.911435841359335e-17,
+        "abs_BA": 2.6020852139652106e-17
+      },
+      "c2_4gA": {
+        "abs_AB": 7.37257477290143e-18,
+        "abs_AB_minus_BA": 5.377642775528102e-17,
+        "abs_AB_plus_BA": 3.903127820947816e-17,
+        "abs_BA": 4.640385298237959e-17
+      },
+      "c3_4gA": {
+        "abs_AB": 2.3093506273941244e-17,
+        "abs_AB_minus_BA": 2.927345865710862e-18,
+        "abs_AB_plus_BA": 4.911435841359335e-17,
+        "abs_BA": 2.6020852139652106e-17
+      },
+      "c4_4gA_noncomm_topology": {
+        "abs_AB": 2.3093506273941244e-17,
+        "abs_AB_minus_BA": 2.927345865710862e-18,
+        "abs_AB_plus_BA": 4.911435841359335e-17,
+        "abs_BA": 2.6020852139652106e-17
+      },
+      "c5_4gA_isobreak_topology": {
+        "abs_AB": 2.3093506273941244e-17,
+        "abs_AB_minus_BA": 2.927345865710862e-18,
+        "abs_AB_plus_BA": 4.911435841359335e-17,
+        "abs_BA": 2.6020852139652106e-17
+      },
+      "cD_3gA": {
+        "abs_AB": 2.0816681711721685e-17,
+        "abs_AB_minus_BA": 1.3877787807814457e-16,
+        "abs_AB_plus_BA": 1.8041124150158794e-16,
+        "abs_BA": 1.5959455978986625e-16
+      },
+      "cD_CT_gA": {
+        "abs_AB": 0.0,
+        "abs_AB_minus_BA": 1.1102230246251565e-16,
+        "abs_AB_plus_BA": 1.1102230246251565e-16,
+        "abs_BA": 1.1102230246251565e-16
+      },
+      "cE_2gA_all4_nucleons": {
+        "abs_AB": 0.0,
+        "abs_AB_minus_BA": 1.1102230246251565e-16,
+        "abs_AB_plus_BA": 1.1102230246251565e-16,
+        "abs_BA": 1.1102230246251565e-16
+      },
+      "gA_recoil_Va_6v_sectors": {
+        "12_34": 0.0,
+        "12_43": 0.0,
+        "21_34": 0.0,
+        "21_43": 0.0
+      }
+    },
+    "nu6_scalar_leg_controls": {
+      "c1_c3": {
+        "abs_V": 0.04496851652978586,
+        "abs_err": 6.938893903907228e-18,
+        "expected_analytic": 0.04496851652978587
+      },
+      "c2_c3": {
+        "abs_V": 0.0,
+        "abs_err": 0.0,
+        "expected_analytic": 0.0
+      },
+      "c3_c3": {
+        "abs_V": 0.04496851652978586,
+        "abs_err": 6.938893903907228e-18,
+        "expected_analytic": 0.04496851652978587
+      },
+      "cD_c3": {
+        "abs_V": 0.32782048550213894,
+        "abs_err": 5.551115123125783e-17,
+        "expected_analytic": 0.327820485502139
+      },
+      "cD_cD": {
+        "abs_V": 1.1834319526627215,
+        "abs_err": 2.220446049250313e-16,
+        "expected_analytic": 1.1834319526627217
+      }
+    }
+  },
   "okubo_matrix_tests": {
-    "2N_HT_OPE_offshell_residual": 1.4152622167509192e-16,
+    "2N_HT_OPE_offshell_residual": 1.7772239894833365e-16,
     "2N_HT_OPE_onshell_residual": 2.220446049250313e-16,
     "2N_LO_OPE_residual": 4.965068306494546e-16,
     "2N_nu1_recoil_residual": 0.0,
@@ -9,58 +128,20 @@
     "3N_N2LO_c2_static_cancel_residual": 1.2412670766236366e-16,
     "3N_N2LO_c4_norm": 0.6956123682200204,
     "3N_NLO_WT_residual": 4.85722573273506e-17,
-    "3N_NLO_gA4_connected_residual": 1.797123589334306e-17,
+    "3N_NLO_gA4_connected_residual": 1.861731577537644e-17,
     "4N_N3LO_Va_4body_norm": 0.6419281429667689,
-    "4N_N4LO_nu5_okubo": {
-      "c1_4gA": {
-        "max_abs_V": 0.27357672402630584,
-        "max_abs_connected_4B": 1.528132866464668e-16
-      },
-      "c2_4gA": {
-        "max_abs_V": 1.1443916996305594e-15,
-        "max_abs_connected_4B": 8.359247967715799e-16
-      },
-      "c3_4gA": {
-        "max_abs_V": 0.6151641019478041,
-        "max_abs_connected_4B": 5.511508872155399e-16
-      },
-      "c4_4gA_noncomm": {
-        "max_abs_V": 0.9557430554315973,
-        "max_abs_connected_4B": 4.47545209131181e-16
-      },
-      "c5_4gA_isobreak": {
-        "max_abs_V": 0.27357672402630584,
-        "max_abs_connected_4B": 1.1631705747361534e-16
-      },
-      "cD_3gA_noncomm": {
-        "max_abs_V": 1.3335257932446911,
-        "max_abs_connected_4B": 3.376611507232129e-16
-      },
-      "cD_CT_gA": {
-        "max_abs_V": 0.0,
-        "max_abs_connected_4B": 0.0
-      },
-      "cE_2gA_noncomm": {
-        "max_abs_V": 0.567986475531884,
-        "max_abs_connected_4B": 0.0
-      },
-      "recoil_1overM_Va": {
-        "max_abs_V": 0.0,
-        "max_abs_connected_4B": 0.0
-      }
-    },
     "4N_N5LO_nu6_okubo": {
       "c1_c3": {
         "max_abs_V": 0.0986443573293385,
-        "max_abs_connected_4B": 3.469446951953614e-18
+        "max_abs_connected_4B": 0.0
       },
       "c2_c3": {
-        "max_abs_V": 4.544346460740636e-17,
-        "max_abs_connected_4B": 3.0357660829594124e-18
+        "max_abs_V": 4.291468873614597e-17,
+        "max_abs_connected_4B": 0.0
       },
       "c3_c3": {
-        "max_abs_V": 0.22181151450181813,
-        "max_abs_connected_4B": 1.962615573354719e-17
+        "max_abs_V": 0.2218115145018181,
+        "max_abs_connected_4B": 0.0
       },
       "c4_c4": {
         "max_abs_V": 0.2703855893285655,
@@ -68,29 +149,30 @@
       },
       "cD_c3": {
         "max_abs_V": 0.4647190607087041,
-        "max_abs_connected_4B": 8.326672684688674e-17
+        "max_abs_connected_4B": 0.0
       },
       "cD_cD": {
         "max_abs_V": 1.8011026159898202,
         "max_abs_connected_4B": 0.0
       }
     },
-    "eta_UT_parity_rule": {
-      "HT_S4N_Aprime_plus_Dprime_mod2": 1,
-      "S3N_D1_sum_mod2": 0,
-      "S4N_D0_sum_mod2": 0,
-      "S6_A3_D0_sum_mod2": 1
-    },
     "footnote5_Vl_coeff_2007": {
       "fit_err": 2.7809732887839817e-17,
-      "im": -1.1030248899748312e-18,
+      "im": 5.826378928317511e-18,
       "re": -3.7619264457107553
     },
     "footnote5_Vn_coeff_2007": {
-      "fit_err": 6.965236501869003e-17,
-      "im": 4.134236888103333e-17,
-      "re": -4.1245079332847265e-16
-    }
+      "fit_err": 7.636602603494341e-17,
+      "im": 3.000352277106515e-17,
+      "re": -4.0120662319918624e-16
+    },
+    "scope_caveats": {
+      "epelbaum_2007_appA_note": "Additional eta-space UT generators depending on H_T (H_20^(2)) or Delta=1 operators are not ruled out by the static Okubo check alone (arXiv:0710.4250v1 Appendix A p. 20).",
+      "extra_eta_UT_generators_checked": false,
+      "stellar_zero_shift_status": "assumed_zero_pending_full_UT_recoil_iteration_proof",
+      "ut_scheme": "standard_static_Okubo_U_eq_eta_plus_A_invsqrt"
+    },
+    "withdrawn_spin_iso_nu5_note": "Withdrawn as evidence of connected nu=5 cancellation because partial spin-isospin trace subtraction removes scalar legs (c1, c2, c3) and the legacy cE probe left nucleon 3 untouched; replaced by momentum_resolved_okubo."
   },
   "sympy_traces": {
     "N5LO_3ring_isospin_ratio_check": {

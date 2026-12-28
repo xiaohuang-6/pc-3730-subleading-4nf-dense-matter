@@ -71,22 +71,23 @@ def contract_basis(basis_dict, lecs):
     return mu, math.sqrt(var)
 
 
-def bayesian_truncation_band(Q_arr, k_max, c_bar_rms, nu_prior=1.0, tau_prior=1.0):
+def fixed_pointwise_truncation_band(Q_arr, k_max, c_bar_fixed=1.0):
     """
-    Melendez et al. (2019, PRC 100, 044001) / Drischler et al. (2020, arXiv:2004.07232)
-    pointwise/conjugate-normal-inverse-chi2 EFT truncation error model:
-      y(n) = y_ref(n) * sum_{j=0}^{inf} c_j Q(n)^j,   c_j ~ N(0, cbar^2)
-    Posterior predictive variance of omitted orders j > k_max (given learned cbar^2):
-      sigma_trunc^2(k_max) = y_ref^2 * cbar^2 * Q^{2(k_max+1)} / (1 - Q^2)  [for |Q| < 1].
-    Also computes the exact Student-t 68% and 95% scaling factor for finite degrees of freedom
-    (here using 3 nontrivial coefficient orders j in {0, 2, 3, 4} => nu_post = nu_prior + n_c).
+    Fixed pointwise geometric-series naturalness estimate (NOT a fitted correlated GP!):
+      y(n) = y_ref(n) * sum_{j=0}^{inf} c_j Q(n)^j,   with fixed rms c_bar = 1.0
+      sigma_pt(k_max, n) = y_ref(n) * c_bar * Q(n)^{k_max+1} / sqrt(1 - Q(n)^2)  [for |Q| < 1].
+
+    Distinguished explicitly from Drischler et al. (2020, arXiv:2004.07232v2), which fits a
+    correlated multitask Gaussian process (breakdown scale Lambda_b ~ 600 MeV, correlation
+    lengths ell_PNM = 0.97 fm^-1, ell_SNM = 0.48 fm^-1, SNM-PNM correlation rho = 0.94, plus
+    interpolation uncertainty) directly to order-by-order MBPT predictions of E_N(n) and E_A(n).
     """
     res = []
     for Q in Q_arr:
         if Q >= 1.0:
             res.append(float("inf"))
         else:
-            res.append(c_bar_rms * (Q ** (k_max + 1)) / math.sqrt(1.0 - Q * Q))
+            res.append(c_bar_fixed * (Q ** (k_max + 1)) / math.sqrt(1.0 - Q * Q))
     return res
 
 
@@ -432,17 +433,18 @@ def main():
             p_snm = {p[0]: p[1] for p in get_n5_curve(lec_name, reg_label, "SNM")}
             dSv_0 = p_pnm[0.16] - p_snm[0.16]
             dSv_dn = ((p_pnm[0.20] - p_snm[0.20]) - (p_pnm[0.12] - p_snm[0.12])) / 0.08
+            dL = 3.0 * N0 * dSv_dn
             delta_sym_exact[f"{lec_name}|{reg_label}"] = {
                 "dE_PNM_n0_MeV": p_pnm[0.16],
                 "dE_SNM_n0_MeV": p_snm[0.16],
                 "Delta_Sv_n0_MeV": dSv_0,
-                "Delta_L_n0_MeV": 3.0 * N0 * dSv_dn,
+                "Delta_L_n0_MeV": dL,
+                # Size comparison only (NOT a statistical tension): |Delta L_4N^tree| / sigma_L^tot (Drischler+ 2020: L = 59.8 +/- 4.1 MeV)
+                "size_ratio_abs_Delta_L_over_total_L_unc_4p1": abs(dL) / 4.1,
             }
 
-    # 4. Bayesian GP truncation error model (Melendez+ 2019 / Drischler+ 2020 arXiv:2004.07232)
-    #    Using Drischler+ (2020) breakdown scale Lambda_b = 600 MeV (also test 450, 500, 700 MeV)
-    #    and PNM scale y_ref(n) = E_PNM(n) (approx 16.0*(n/n0)^{0.65} MeV, matching published 15.8-16.5 MeV at n0)
-    #    with empirical rms expansion coefficient c_bar = 1.0 (naturalness).
+    # 4. Fixed pointwise naturalness truncation estimate (contrasted with Drischler+ 2020 fitted correlated GP!)
+    #    Fixed c_bar = 1.0, E_ref(n) = 16.0*(n/n0)^0.65 MeV, uncorrelated pointwise Q = max(kF_PNM, 138.04)/Lambda_b.
     n_test = [0.02, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24, 0.28, 0.32]
     uq_table = {}
     for Lb in (450.0, 500.0, 600.0, 700.0):
@@ -455,25 +457,55 @@ def main():
             Q_kF = max(kF_pnm, 138.04) / Lb
             Q_rms = max(math.sqrt(0.6) * kF_pnm, 138.04) / Lb
             y_ref = 16.0 * (n / N0) ** 0.65
-            s_n3lo_kF = y_ref * bayesian_truncation_band([Q_kF], 4, 1.0)[0]
-            s_n4lo_kF = y_ref * bayesian_truncation_band([Q_kF], 5, 1.0)[0]
-            s_n3lo_rms = y_ref * bayesian_truncation_band([Q_rms], 4, 1.0)[0]
+            s_n3lo_kF = y_ref * fixed_pointwise_truncation_band([Q_kF], 4, 1.0)[0]
+            s_n4lo_kF = y_ref * fixed_pointwise_truncation_band([Q_kF], 5, 1.0)[0]
+            s_n3lo_rms = y_ref * fixed_pointwise_truncation_band([Q_rms], 4, 1.0)[0]
             rows.append({
                 "n_fm3": n,
                 "kF_PNM_MeV": kF_pnm,
                 "Q_kF": Q_kF,
                 "Q_rms": Q_rms,
                 "E_ref_PNM_MeV": y_ref,
-                "sigma_trunc_N3LO_Q_kF_MeV": s_n3lo_kF,
-                "sigma_trunc_N4LO_Q_kF_MeV": s_n4lo_kF,
-                "sigma_trunc_N3LO_Q_rms_MeV": s_n3lo_rms,
+                "sigma_pt_N3LO_Q_kF_MeV": s_n3lo_kF,
+                "sigma_pt_N4LO_Q_kF_MeV": s_n4lo_kF,
+                "sigma_pt_N3LO_Q_rms_MeV": s_n3lo_rms,
                 "dE_N5LO_Set1_N2LO_j500_PNM_MeV": p_set1_n2lo_pnm[n],
                 "dE_N5LO_Set1_N3LO_j500_PNM_MeV": p_set1_n3lo_pnm[n],
                 "dE_Kaiser12_Delta_unreg_PNM_MeV": p_k12_pnm[n],
-                "exceeds_N4LO_trunc_Set1_N2LO": abs(p_set1_n2lo_pnm[n]) > s_n4lo_kF,
-                "exceeds_N4LO_trunc_Set1_N3LO": abs(p_set1_n3lo_pnm[n]) > s_n4lo_kF,
+                "ratio_Set1_N2LO_to_N4LO_pt": abs(p_set1_n2lo_pnm[n]) / s_n4lo_kF,
+                "ratio_Set1_N3LO_to_N4LO_pt": abs(p_set1_n3lo_pnm[n]) / s_n4lo_kF,
+                "ratio_Kaiser12_Delta_to_N4LO_pt": abs(p_k12_pnm[n]) / s_n4lo_kF,
+                "exceeds_N4LO_pt_Set1_N2LO": abs(p_set1_n2lo_pnm[n]) > s_n4lo_kF,
+                "exceeds_N4LO_pt_Set1_N3LO": abs(p_set1_n3lo_pnm[n]) > s_n4lo_kF,
+                "exceeds_N4LO_pt_Kaiser12_Delta": abs(p_k12_pnm[n]) > s_n4lo_kF,
             })
         uq_table[f"Lambda_b_{int(Lb)}MeV"] = rows
+
+    # Explicit check: at Lambda_b = 600 MeV, unregulated Kaiser12 Delta curve is BELOW sigma_pt(N4LO) at 0.02 and 0.04 fm^-3!
+    lb600 = {r["n_fm3"]: r for r in uq_table["Lambda_b_600MeV"]}
+    assert not lb600[0.02]["exceeds_N4LO_pt_Kaiser12_Delta"]
+    assert not lb600[0.04]["exceeds_N4LO_pt_Kaiser12_Delta"]
+    assert all(lb600[n]["exceeds_N4LO_pt_Kaiser12_Delta"] for n in n_test if n >= 0.08)
+
+    uq_model_meta = {
+        "this_work_model": "fixed_pointwise_naturalness_estimate",
+        "c_bar_fixed": 1.0,
+        "E_ref_formula": "16.0 * (n / 0.16)^0.65 MeV",
+        "Q_formula": "max(kF_PNM, 138.04 MeV) / Lambda_b",
+        "fitted_to_MBPT_data": False,
+        "correlated_across_density_or_isospin": False,
+        "drischler20_fitted_correlated_GP_reference": {
+            "source": "arXiv:2004.07232v2 (PRL 125, 202702 (2020))",
+            "Lambda_b_consistent_MeV": 600.0,
+            "ell_PNM_fminv": 0.97,
+            "ell_SNM_fminv": 0.48,
+            "rho_PNM_SNM": 0.94,
+            "Sv_n0_MeV": 31.7,
+            "Sv_n0_unc_MeV": 1.1,
+            "L_n0_MeV": 59.8,
+            "L_n0_unc_MeV": 4.1,
+        },
+    }
 
     # 5. Perturbative TOV + Love-number neutron-star observable propagation!
     base = solve_ns_sequence(None)
@@ -485,7 +517,7 @@ def main():
     tov_shifts = {"baseline": base}
     perturb_cases = [
         ("N3LO_4N_jacobi_2.5fm_n4", make_smooth_pert(n3lo_pnm_pts)[:3]),
-        ("N4LO_4N_exact_zero", (lambda n: 0.0, lambda n: 0.0, lambda n: 0.0)),
+        ("N4LO_4N_assumed_zero", (lambda n: 0.0, lambda n: 0.0, lambda n: 0.0)),
         ("N5LO_Set1_N2LO_j450_n2_taper2n0", make_smooth_pert(get_n5_curve("RKE18_Set1_N2LO", "jacobi_450MeV_n2", "PNM"))[:3]),
         ("N5LO_Set1_N2LO_j500_n2_taper2n0", make_smooth_pert(get_n5_curve("RKE18_Set1_N2LO", "jacobi_500MeV_n2", "PNM"))[:3]),
         ("N5LO_Set1_N3LO_j500_n2_taper2n0", make_smooth_pert(get_n5_curve("RKE18_Set1_N3LO", "jacobi_500MeV_n2", "PNM"))[:3]),
@@ -495,17 +527,20 @@ def main():
     for nm, pert in perturb_cases:
         s = solve_ns_sequence(pert)
         assert s["Lambda_14"] > 0.0, f"Unphysical negative Lambda_14 for {nm}: {s['Lambda_14']}"
-        tov_shifts[nm] = {
+        entry = {
             **s,
             "dM_max_Msun": s["M_max_Msun"] - base["M_max_Msun"],
             "dR_14_km": s["R_14_km"] - base["R_14_km"],
             "dLambda_14": s["Lambda_14"] - base["Lambda_14"],
         }
+        if nm == "N4LO_4N_assumed_zero":
+            entry["status"] = "assumed_zero_under_standard_static_UT_pending_full_nu5_proof"
+        tov_shifts[nm] = entry
 
-    # Check N4LO exact zero shift == 0.0
-    assert tov_shifts["N4LO_4N_exact_zero"]["dM_max_Msun"] == 0.0
-    assert tov_shifts["N4LO_4N_exact_zero"]["dR_14_km"] == 0.0
-    assert tov_shifts["N4LO_4N_exact_zero"]["dLambda_14"] == 0.0
+    # Check N4LO assumed zero shift == 0.0
+    assert tov_shifts["N4LO_4N_assumed_zero"]["dM_max_Msun"] == 0.0
+    assert tov_shifts["N4LO_4N_assumed_zero"]["dR_14_km"] == 0.0
+    assert tov_shifts["N4LO_4N_assumed_zero"]["dLambda_14"] == 0.0
 
     # Check published comparison reference values (strictly PDF-read numbers!)
     published_refs = {
@@ -524,7 +559,8 @@ def main():
         "n5lo_at_n0_by_lec_and_regulator": n5_n0_summary,
         "scaling_exponents_0p08_to_0p24": scaling_exponents,
         "symmetry_energy_shifts_n0": delta_sym_exact,
-        "bayesian_gp_truncation_model": uq_table,
+        "truncation_model_metadata": uq_model_meta,
+        "fixed_pointwise_truncation_model": uq_table,
         "tov_perturbation_shifts_baseline_calibrated": tov_shifts,
         "published_reference_values": published_refs,
     }
@@ -534,6 +570,8 @@ def main():
             ref = json.load(fh)
         assert out["tov_perturbation_shifts_baseline_calibrated"] == ref["tov_perturbation_shifts_baseline_calibrated"]
         assert out["symmetry_energy_shifts_n0"] == ref["symmetry_energy_shifts_n0"]
+        assert out["fixed_pointwise_truncation_model"] == ref["fixed_pointwise_truncation_model"]
+        assert out["truncation_model_metadata"] == ref["truncation_model_metadata"]
         print(f"EFT_UQ_TOV_VERIFY=PASS base_Mmax={base['M_max_Msun']:.4f} base_R14={base['R_14_km']:.4f} base_Lam14={base['Lambda_14']:.1f}")
     else:
         with open(args.out, "w", encoding="utf-8") as fh:

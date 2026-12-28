@@ -10,14 +10,19 @@ export MKL_NUM_THREADS=1
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
-# 1. Refuse python3 -O on every verification script
+# 1. Refuse python3 -O and PYTHONOPTIMIZE=1 on every verification script
 for s in src/symbolic_and_okubo.py src/interval_quadrature.py src/eft_uq_and_tov.py src/audit_primary_sources.py src/tamper_suite.py src/build_manifest.py; do
   if python3 -O -B "$s" --verify >/dev/null 2>&1; then
     echo "ERROR: python3 -O was not refused by $s" >&2
     exit 1
   fi
+  if PYTHONOPTIMIZE=1 python3 -B "$s" --verify >/dev/null 2>&1; then
+    echo "ERROR: PYTHONOPTIMIZE=1 was not refused by $s" >&2
+    exit 1
+  fi
 done
 echo "PY_O_REFUSED=True"
+echo "PYTHONOPTIMIZE_1_REFUSED=True"
 
 # 2. Check zero bytecode before running
 PYC_BEFORE="$(python3 -B -c 'import os; print(sum(1 for r,d,fs in os.walk(".") if ".git" not in r.split(os.sep) for f in fs if f.endswith((".pyc",".pyo"))))')"
@@ -50,7 +55,7 @@ python3 -B src/eft_uq_and_tov.py --verify
 # 9. Primary-source audit (checked_by_calculation vs manual_reading_only)
 python3 -B src/audit_primary_sources.py --verify
 
-# 10. 22 real math/code/manifest tamper tests
+# 10. 25 real math/code/manifest tamper tests
 python3 -B src/tamper_suite.py
 
 # 11. Privacy / leak scan

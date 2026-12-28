@@ -984,12 +984,16 @@ int main(int argc, char** argv) {
     }
     os << "\n  ],\n";
 
-    // C. Kaiser (2012) Eq. (3) & (4) direct 12D MC check at n0 = 0.16 fm^-3 (gA=1.30, mpi=135)
+    // C. Kaiser (2012) Eq. (3) & (4) direct 12D MC check at n0 = 0.16 and 2*n0 = 0.32 fm^-3 (gA=1.30, mpi=135)
     os << "  \"kaiser12_eq3_4_check\": {\n";
     auto k3_snm = eval_kaiser12_eq3_4(false, kN0, kGa_130, kMpi_n, n_batches, batch_n3lo, ++tag);
     auto k4_pnm = eval_kaiser12_eq3_4(true,  kN0, kGa_130, kMpi_n, n_batches, batch_n3lo, ++tag);
+    auto k3_snm_2 = eval_kaiser12_eq3_4(false, 2.0 * kN0, kGa_130, kMpi_n, n_batches, batch_n3lo, ++tag);
+    auto k4_pnm_2 = eval_kaiser12_eq3_4(true,  2.0 * kN0, kGa_130, kMpi_n, n_batches, batch_n3lo, ++tag);
     os << "    \"SNM_eq3_n0_MeV\": "; write_json_val(os, k3_snm); os << ",\n";
-    os << "    \"PNM_eq4_n0_MeV\": "; write_json_val(os, k4_pnm); os << "\n";
+    os << "    \"PNM_eq4_n0_MeV\": "; write_json_val(os, k4_pnm); os << ",\n";
+    os << "    \"SNM_eq3_2n0_MeV\": "; write_json_val(os, k3_snm_2); os << ",\n";
+    os << "    \"PNM_eq4_2n0_MeV\": "; write_json_val(os, k4_pnm_2); os << "\n";
     os << "  },\n";
 
     // D. N5LO (nu=6) tree-level 10-basis bilinear decomposition across densities & regulators

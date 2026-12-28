@@ -1,6 +1,14 @@
 {
   "kaiser_2012_delta_4n": {
     "PNM_2n0": {
+      "sec2_2ring_VeVf_MeV": {
+        "mid": "-0.072811962136105",
+        "rad": "9.686e-81"
+      },
+      "sec2_plus_sec3_plus_sec4_except_1ring_MeV": {
+        "mid": "0.9056519364642",
+        "rad": "8.973e-7"
+      },
       "sec3_1ring_U_MeV": {
         "mid": "5.9852426139029",
         "rad": "1.852e-20"
@@ -29,6 +37,10 @@
         "mid": "57.609508754243",
         "rad": "8.265e-78"
       },
+      "sec3_plus_sec4_except_X1ring_MeV": {
+        "mid": "0.9784638986003",
+        "rad": "8.973e-7"
+      },
       "sec4_doubleDelta_1ring_MeV": {
         "mid": "1.1645114489843",
         "rad": "4.287e-12"
@@ -41,16 +53,20 @@
         "mid": "-1.1581134956343",
         "rad": "4.287e-12"
       },
-      "sum_all_except_X1ring_MeV": {
-        "mid": "0.9784638986003",
-        "rad": "8.973e-7"
-      },
       "u": {
         "mid": "3.0929746540933",
         "rad": "1.687e-80"
       }
     },
     "PNM_n0": {
+      "sec2_2ring_VeVf_MeV": {
+        "mid": "-0.015329425417654",
+        "rad": "2.553e-81"
+      },
+      "sec2_plus_sec3_plus_sec4_except_1ring_MeV": {
+        "mid": "0.033885972417305",
+        "rad": "2.131e-7"
+      },
       "sec3_1ring_U_MeV": {
         "mid": "0.64098016594122",
         "rad": "2.299e-23"
@@ -79,6 +95,10 @@
         "mid": "6.1440549541052",
         "rad": "1.244e-78"
       },
+      "sec3_plus_sec4_except_X1ring_MeV": {
+        "mid": "0.049215397834959",
+        "rad": "2.131e-7"
+      },
       "sec4_doubleDelta_1ring_MeV": {
         "mid": "0.12300775184849",
         "rad": "1.252e-14"
@@ -91,16 +111,20 @@
         "mid": "-0.12023679755505",
         "rad": "1.252e-14"
       },
-      "sum_all_except_X1ring_MeV": {
-        "mid": "0.049215397834959",
-        "rad": "2.131e-7"
-      },
       "u": {
         "mid": "2.4548956098094",
         "rad": "1.265e-80"
       }
     },
     "SNM_2n0": {
+      "sec2_2ring_VeVf_MeV": {
+        "mid": "0.091976552505926",
+        "rad": "1.529e-80"
+      },
+      "sec2_plus_sec3_plus_sec4_except_1ring_MeV": {
+        "mid": "18.061959307195",
+        "rad": "1.68e-6"
+      },
       "sec3_1ring_U_MeV": {
         "mid": "4.4525020273918",
         "rad": "7.953e-23"
@@ -129,6 +153,10 @@
         "mid": "73.728659449262",
         "rad": "1.484e-77"
       },
+      "sec3_plus_sec4_except_X1ring_MeV": {
+        "mid": "17.969982754689",
+        "rad": "1.68e-6"
+      },
       "sec4_doubleDelta_1ring_MeV": {
         "mid": "5.9610831186106",
         "rad": "1.469e-12"
@@ -141,16 +169,20 @@
         "mid": "-1.3362533634956",
         "rad": "1.469e-12"
       },
-      "sum_all_except_X1ring_MeV": {
-        "mid": "17.969982754689",
-        "rad": "1.68e-6"
-      },
       "u": {
         "mid": "2.4548956098094",
         "rad": "1.265e-80"
       }
     },
     "SNM_n0": {
+      "sec2_2ring_VeVf_MeV": {
+        "mid": "0.017715260609599",
+        "rad": "3.854e-81"
+      },
+      "sec2_plus_sec3_plus_sec4_except_1ring_MeV": {
+        "mid": "1.8369049332109",
+        "rad": "2.27e-9"
+      },
       "sec3_1ring_U_MeV": {
         "mid": "0.4364929954581",
         "rad": "3.629e-26"
@@ -179,6 +211,10 @@
         "mid": "7.4278805367545",
         "rad": "2.488e-78"
       },
+      "sec3_plus_sec4_except_X1ring_MeV": {
+        "mid": "1.8191896726013",
+        "rad": "2.27e-9"
+      },
       "sec4_doubleDelta_1ring_MeV": {
         "mid": "0.57062913269407",
         "rad": "5.283e-15"
@@ -190,10 +226,6 @@
       "sec4_doubleDelta_sum_MeV": {
         "mid": "-0.14599589905156",
         "rad": "5.283e-15"
-      },
-      "sum_all_except_X1ring_MeV": {
-        "mid": "1.8191896726013",
-        "rad": "2.27e-9"
       },
       "u": {
         "mid": "1.9484519367418",
